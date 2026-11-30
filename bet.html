@@ -99,6 +99,7 @@ var myPhoto = me && me.photo_url ? me.photo_url : null;
 var data = null;
 var homeVal = 0;
 var awayVal = 0;
+var wheelsInit = false;
 
 function esc(s) { return String(s == null ? "" : s); }
 function initials(name) {
@@ -234,8 +235,11 @@ function render() {
   if (myId && bets[myId]) {
     mineEl.style.display = "";
     mineEl.textContent = "ההימור שלך: " + bets[myId].home_goals + ":" + bets[myId].away_goals + (closed ? "" : " (אפשר לשנות עד שעתיים לפני המשחק)");
-    setWheel(hw, bets[myId].home_goals, true);
-    setWheel(aw, bets[myId].away_goals, true);
+    if (!wheelsInit) {
+      setWheel(hw, bets[myId].home_goals, true);
+      setWheel(aw, bets[myId].away_goals, true);
+      wheelsInit = true;
+    }
   } else { mineEl.style.display = "none"; }
 }
 function load() {
@@ -294,6 +298,7 @@ document.getElementById("sendBtn").addEventListener("click", function () {
   try { tg.sendData(JSON.stringify({ type: "bet", home_goals: hg, away_goals: ag, photo_url: myPhoto })); } catch (e) {}
 });
 load();
+setInterval(load, 30000);
 </script>
 </body>
 </html>
