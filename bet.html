@@ -298,7 +298,7 @@ document.getElementById("sendBtn").addEventListener("click", function () {
   try { tg.sendData(JSON.stringify({ type: "bet", home_goals: hg, away_goals: ag, photo_url: myPhoto })); } catch (e) {}
 });
 load();
-setInterval(load, 30000);
+setInterval(load, 5000);
 </script>
 </body>
 </html>
