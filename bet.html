@@ -34,7 +34,7 @@ h1 { text-align: center; color: var(--gold); font-size: 20px; margin: 4px 0 2px;
 button.main { width: 100%; padding: 13px; font-size: 17px; font-weight: 700; border: none; border-radius: 12px; background: var(--gold); color: #111; cursor: pointer; margin-top: 10px; }
 button.main:disabled { background: #555; color: #999; cursor: not-allowed; }
 button.ghost { width: 100%; padding: 9px; font-size: 14px; border: 1px solid #444; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; margin-top: 8px; }
-.mine { text-align: center; font-size: 15px; color: var(--gold); margin-top: 10px; }
+.mine { text-align: center; font-size: 15px; font-weight: 700; color: var(--gold); background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-radius: 10px; padding: 9px 10px; margin-top: 10px; }
 .closed { text-align: center; font-size: 15px; color: var(--red); font-weight: 700; margin-top: 10px; }
 h2 { font-size: 17px; margin: 4px 0 10px; }
 .row { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #2a2a2e; }
@@ -60,6 +60,7 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
     </div>
     <div class="kickoff" id="kickoff"></div>
     <div class="deadline" id="deadline"></div>
+    <div class="mine" id="mine" style="display:none"></div>
     <div class="pick">
       <div class="wheel-col">
         <div class="wlabel" id="homeLabel"></div>
@@ -76,7 +77,6 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
       </div>
     </div>
     <button class="main" id="sendBtn" type="button">שלח הימור</button>
-    <div class="mine" id="mine" style="display:none"></div>
     <div class="closed" id="closed" style="display:none">ההימורים למשחק הזה נסגרו</div>
   </div>
   <div class="card">
@@ -232,15 +232,20 @@ function render() {
   document.getElementById("awayDown").disabled = closed;
   document.getElementById("closed").style.display = closed ? "" : "none";
   var mineEl = document.getElementById("mine");
+  var sendBtn = document.getElementById("sendBtn");
   if (myId && bets[myId]) {
     mineEl.style.display = "";
-    mineEl.textContent = "ההימור שלך: " + bets[myId].home_goals + ":" + bets[myId].away_goals + (closed ? "" : " (אפשר לשנות עד שעתיים לפני המשחק)");
+    mineEl.textContent = "✅ כבר הצבעת! ההימור שלך: " + bets[myId].home_goals + ":" + bets[myId].away_goals + (closed ? "" : " — אפשר לערוך עד שעתיים לפני המשחק");
+    sendBtn.textContent = "עדכן הימור";
     if (!wheelsInit) {
       setWheel(hw, bets[myId].home_goals, true);
       setWheel(aw, bets[myId].away_goals, true);
       wheelsInit = true;
     }
-  } else { mineEl.style.display = "none"; }
+  } else {
+    mineEl.style.display = "none";
+    sendBtn.textContent = "שלח הימור";
+  }
 }
 function load() {
   var err = document.getElementById("err");
