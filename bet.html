@@ -81,12 +81,13 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
     <div id="table"><div class="empty">טוען…</div></div>
   </div>
   <div class="err" id="err" style="display:none"></div>
-  <div style="text-align:center;color:#555;font-size:11px;margin-top:2px">v10</div>
+  <div style="text-align:center;color:#555;font-size:11px;margin-top:2px">v11</div>
 </div>
 <script>
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 var BETS_URL = "https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/main/bets.json";
+var API_URL = "https://api.github.com/repos/StormYoutube1/beitar_lineup/contents/bets.json";
 var WHEEL_MAX = 10;
 var ITEM_H = 40;
 var ADMIN_IDS = ["2021666202", "6371649836", "5686999042", "8412324777", "1869115047", "7734920751", "7753720049", "458804886", "928560676", "771205629", "1180627240"];
@@ -254,24 +255,36 @@ function render() {
     }
   } else { mineEl.style.display = "none"; }
 }
+function applyData(d) {
+  data = d;
+  document.getElementById("gameCard").style.display = "";
+  document.getElementById("homeName").textContent = d.home;
+  document.getElementById("awayName").textContent = d.away;
+  setLogo(document.getElementById("homeLogo"), d.home_id);
+  setLogo(document.getElementById("awayLogo"), d.away_id);
+  var k = parseKickoff(d.kickoff);
+  var dl = k ? new Date(k.getTime() - 2 * 60 * 60 * 1000) : null;
+  document.getElementById("deadline").textContent = dl ? "ניתן להמר עד " + fmtDate(dl) : "";
+  render();
+}
+function loadFromApi() {
+  return fetch(API_URL, { headers: { "Accept": "application/vnd.github+json" } }).then(function (r) {
+    if (!r.ok) { throw new Error("http " + r.status); }
+    return r.json();
+  }).then(function (j) {
+    return JSON.parse(atob(String(j.content || "").replace(/\n/g, "")));
+  });
+}
+function loadFromRaw() {
+  return fetch(BETS_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+    if (!r.ok) { throw new Error("http " + r.status); }
+    return r.json();
+  });
+}
 function load() {
   var err = document.getElementById("err");
   err.style.display = "none";
-  fetch(BETS_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
-    if (!r.ok) { throw new Error("http " + r.status); }
-    return r.json();
-  }).then(function (d) {
-    data = d;
-    document.getElementById("gameCard").style.display = "";
-    document.getElementById("homeName").textContent = d.home;
-    document.getElementById("awayName").textContent = d.away;
-    setLogo(document.getElementById("homeLogo"), d.home_id);
-    setLogo(document.getElementById("awayLogo"), d.away_id);
-    var k = parseKickoff(d.kickoff);
-    var dl = k ? new Date(k.getTime() - 2 * 60 * 60 * 1000) : null;
-    document.getElementById("deadline").textContent = dl ? "ניתן להמר עד " + fmtDate(dl) : "";
-    render();
-  }).catch(function (e) {
+  loadFromRaw().then(applyData).catch(function (e) {
     err.style.display = "";
     err.textContent = "לא הצלחתי לטעון את ההימורים.";
     render();
@@ -307,8 +320,17 @@ document.getElementById("sendBtn").addEventListener("click", function () {
   document.getElementById("sendBtn").disabled = true;
   editing = false;
   try { tg.sendData(JSON.stringify({ type: "bet", home_goals: hg, away_goals: ag, photo_url: myPhoto })); } catch (e) {}
+  if (data && myId) {
+    if (!data.bets) { data.bets = {}; }
+    var oldEntry = data.bets[myId] || {};
+    var myName = oldEntry.name || "";
+    if (!myName && me) { myName = ((me.first_name || "") + (me.last_name ? " " + me.last_name : "")).trim(); }
+    if (!myName) { myName = "אוהד"; }
+    data.bets[myId] = { name: myName, username: oldEntry.username || (me ? me.username || null : null), photo_url: oldEntry.photo_url || myPhoto || null, home_goals: hg, away_goals: ag, updated: new Date().toISOString() };
+    render();
+  }
 });
-load();
+loadFromApi().then(applyData).catch(function () { load(); });
 setInterval(load, 5000);
 </script>
 </body>
