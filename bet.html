@@ -13,16 +13,24 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: system
 h1 { text-align: center; color: var(--gold); font-size: 24px; margin: 8px 0 4px; }
 .sub { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 16px; }
 .card { background: var(--surface); border: 1px solid #333; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-.match { text-align: center; font-size: 19px; font-weight: 700; }
-.kickoff { text-align: center; color: var(--muted); font-size: 14px; margin-top: 6px; }
+.teams { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.team { flex: 1; text-align: center; }
+.team img { width: 64px; height: 64px; object-fit: contain; display: block; margin: 0 auto 6px; }
+.team .tname { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.vs { font-size: 20px; font-weight: 700; color: var(--gold); flex: none; }
+.kickoff { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
 .deadline { text-align: center; color: var(--gold); font-size: 13px; margin-top: 4px; }
-.scores { display: flex; gap: 12px; align-items: flex-end; justify-content: center; margin: 14px 0 8px; }
-.score-box { text-align: center; flex: 1; }
-.score-box label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--text); }
-.score-box input { width: 100%; max-width: 90px; font-size: 28px; text-align: center; padding: 8px; border-radius: 10px; border: 2px solid #444; background: #111; color: var(--text); }
-.score-box input:focus { border-color: var(--gold); outline: none; }
-.vs { font-size: 22px; font-weight: 700; color: var(--muted); padding-bottom: 12px; }
-button.main { width: 100%; padding: 13px; font-size: 17px; font-weight: 700; border: none; border-radius: 12px; background: var(--gold); color: #111; cursor: pointer; }
+.pick { display: flex; gap: 16px; justify-content: center; margin: 16px 0 6px; }
+.wheel-col { text-align: center; flex: 1; max-width: 150px; }
+.wheel-col .wlabel { font-size: 14px; color: var(--muted); margin-bottom: 8px; min-height: 18px; }
+.step { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #444; background: #222; color: var(--gold); font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; }
+.step:active { background: #333; }
+.wheel { height: 150px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 6px 0; padding: 50px 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel-item { height: 50px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--muted); scroll-snap-align: center; }
+.wheel-item.sel { font-size: 40px; font-weight: 800; color: var(--gold); }
+.wheel.disabled { pointer-events: none; opacity: 0.5; }
+button.main { width: 100%; padding: 13px; font-size: 17px; font-weight: 700; border: none; border-radius: 12px; background: var(--gold); color: #111; cursor: pointer; margin-top: 10px; }
 button.main:disabled { background: #555; color: #999; cursor: not-allowed; }
 button.ghost { width: 100%; padding: 9px; font-size: 14px; border: 1px solid #444; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; margin-top: 8px; }
 .mine { text-align: center; font-size: 15px; color: var(--gold); margin-top: 10px; }
@@ -44,13 +52,26 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
   <h1>⚽ הימור על המשחק</h1>
   <p class="sub" id="sub">טוען את המשחק הבא…</p>
   <div class="card" id="gameCard" style="display:none">
-    <div class="match" id="match"></div>
+    <div class="teams">
+      <div class="team"><img id="homeLogo" alt=""><div class="tname" id="homeName"></div></div>
+      <div class="vs">נגד</div>
+      <div class="team"><img id="awayLogo" alt=""><div class="tname" id="awayName"></div></div>
+    </div>
     <div class="kickoff" id="kickoff"></div>
     <div class="deadline" id="deadline"></div>
-    <div class="scores">
-      <div class="score-box"><label id="homeLabel"></label><input id="homeGoals" type="number" min="0" max="15" inputmode="numeric" value="0"></div>
-      <div class="vs">-</div>
-      <div class="score-box"><label id="awayLabel"></label><input id="awayGoals" type="number" min="0" max="15" inputmode="numeric" value="0"></div>
+    <div class="pick">
+      <div class="wheel-col">
+        <div class="wlabel" id="homeLabel"></div>
+        <button class="step" id="homeUp" type="button" aria-label="עוד">+</button>
+        <div class="wheel" id="homeWheel"></div>
+        <button class="step" id="homeDown" type="button" aria-label="פחות">−</button>
+      </div>
+      <div class="wheel-col">
+        <div class="wlabel" id="awayLabel"></div>
+        <button class="step" id="awayUp" type="button" aria-label="עוד">+</button>
+        <div class="wheel" id="awayWheel"></div>
+        <button class="step" id="awayDown" type="button" aria-label="פחות">−</button>
+      </div>
     </div>
     <button class="main" id="sendBtn" type="button">שלח הימור</button>
     <div class="mine" id="mine" style="display:none"></div>
@@ -67,11 +88,15 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 var BETS_URL = "https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/main/bets.json";
+var WHEEL_MAX = 10;
+var ITEM_H = 50;
 var me = null;
 try { me = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null; } catch (e) { me = null; }
 var myId = me ? String(me.id) : null;
 var myPhoto = me && me.photo_url ? me.photo_url : null;
 var data = null;
+var homeVal = 0;
+var awayVal = 0;
 
 function esc(s) { return String(s == null ? "" : s); }
 function initials(name) {
@@ -79,6 +104,17 @@ function initials(name) {
   var out = "";
   for (var i = 0; i < Math.min(2, parts.length); i++) { if (parts[i]) { out += parts[i].charAt(0); } }
   return out || "?";
+}
+function logoFile(cid) {
+  if (!cid) { return null; }
+  if (String(cid) === "559") { return "logos/beitar-jerusalem.png"; }
+  return "logos/opp-" + cid + ".png";
+}
+function setLogo(imgEl, cid) {
+  var f = logoFile(cid);
+  if (!f) { imgEl.style.display = "none"; return; }
+  imgEl.onerror = function () { imgEl.style.display = "none"; };
+  imgEl.src = f;
 }
 function parseKickoff(s) {
   if (!s) { return null; }
@@ -100,6 +136,48 @@ function isClosed() {
   var k = parseKickoff(data.kickoff);
   if (!k) { return true; }
   return Date.now() >= k.getTime() - 2 * 60 * 60 * 1000;
+}
+function buildWheel(el) {
+  el.innerHTML = "";
+  for (var i = 0; i <= WHEEL_MAX; i++) {
+    var it = document.createElement("div");
+    it.className = "wheel-item";
+    it.textContent = i;
+    el.appendChild(it);
+  }
+}
+function wheelIndex(el) {
+  var idx = Math.round(el.scrollTop / ITEM_H);
+  if (idx < 0) { idx = 0; }
+  if (idx > WHEEL_MAX) { idx = WHEEL_MAX; }
+  return idx;
+}
+function paintWheel(el, idx) {
+  var items = el.children;
+  for (var i = 0; i < items.length; i++) {
+    if (i === idx) { items[i].classList.add("sel"); } else { items[i].classList.remove("sel"); }
+  }
+}
+function setWheel(el, idx, instant) {
+  if (idx < 0) { idx = 0; }
+  if (idx > WHEEL_MAX) { idx = WHEEL_MAX; }
+  if (el.id === "homeWheel") { homeVal = idx; } else { awayVal = idx; }
+  paintWheel(el, idx);
+  if (instant) { el.scrollTop = idx * ITEM_H; }
+  else { el.scrollTo({ top: idx * ITEM_H, behavior: "smooth" }); }
+}
+function bindWheel(el) {
+  el.addEventListener("scroll", function () {
+    var idx = wheelIndex(el);
+    if (el.id === "homeWheel") { homeVal = idx; } else { awayVal = idx; }
+    paintWheel(el, idx);
+  });
+  el.addEventListener("scrollend", function () {
+    var idx = wheelIndex(el);
+    el.scrollTop = idx * ITEM_H;
+    if (el.id === "homeWheel") { homeVal = idx; } else { awayVal = idx; }
+    paintWheel(el, idx);
+  });
 }
 function render() {
   var table = document.getElementById("table");
@@ -141,15 +219,21 @@ function render() {
   });
   var closed = isClosed();
   document.getElementById("sendBtn").disabled = closed;
-  document.getElementById("homeGoals").disabled = closed;
-  document.getElementById("awayGoals").disabled = closed;
+  var hw = document.getElementById("homeWheel");
+  var aw = document.getElementById("awayWheel");
+  hw.classList.toggle("disabled", closed);
+  aw.classList.toggle("disabled", closed);
+  document.getElementById("homeUp").disabled = closed;
+  document.getElementById("homeDown").disabled = closed;
+  document.getElementById("awayUp").disabled = closed;
+  document.getElementById("awayDown").disabled = closed;
   document.getElementById("closed").style.display = closed ? "" : "none";
   var mineEl = document.getElementById("mine");
   if (myId && bets[myId]) {
     mineEl.style.display = "";
     mineEl.textContent = "ההימור שלך: " + bets[myId].home_goals + "-" + bets[myId].away_goals + (closed ? "" : " (אפשר לשנות עד שעתיים לפני המשחק)");
-    document.getElementById("homeGoals").value = bets[myId].home_goals;
-    document.getElementById("awayGoals").value = bets[myId].away_goals;
+    setWheel(hw, bets[myId].home_goals, true);
+    setWheel(aw, bets[myId].away_goals, true);
   } else { mineEl.style.display = "none"; }
 }
 function load() {
@@ -162,7 +246,10 @@ function load() {
     data = d;
     document.getElementById("sub").textContent = "הימור על תוצאת המשחק";
     document.getElementById("gameCard").style.display = "";
-    document.getElementById("match").textContent = d.home + " נגד " + d.away;
+    document.getElementById("homeName").textContent = d.home;
+    document.getElementById("awayName").textContent = d.away;
+    setLogo(document.getElementById("homeLogo"), d.home_id);
+    setLogo(document.getElementById("awayLogo"), d.away_id);
     var k = parseKickoff(d.kickoff);
     document.getElementById("kickoff").textContent = k ? fmtDate(k) : "";
     document.getElementById("deadline").textContent = "ניתן להמר עד שעתיים לפני המשחק";
@@ -175,15 +262,25 @@ function load() {
     render();
   });
 }
+buildWheel(document.getElementById("homeWheel"));
+buildWheel(document.getElementById("awayWheel"));
+bindWheel(document.getElementById("homeWheel"));
+bindWheel(document.getElementById("awayWheel"));
+setWheel(document.getElementById("homeWheel"), 0, true);
+setWheel(document.getElementById("awayWheel"), 0, true);
+document.getElementById("homeUp").addEventListener("click", function () { setWheel(document.getElementById("homeWheel"), homeVal + 1, false); });
+document.getElementById("homeDown").addEventListener("click", function () { setWheel(document.getElementById("homeWheel"), homeVal - 1, false); });
+document.getElementById("awayUp").addEventListener("click", function () { setWheel(document.getElementById("awayWheel"), awayVal + 1, false); });
+document.getElementById("awayDown").addEventListener("click", function () { setWheel(document.getElementById("awayWheel"), awayVal - 1, false); });
 document.getElementById("refreshBtn").addEventListener("click", load);
 document.getElementById("sendBtn").addEventListener("click", function () {
   if (!data || isClosed()) { return; }
-  var hg = parseInt(document.getElementById("homeGoals").value, 10);
-  var ag = parseInt(document.getElementById("awayGoals").value, 10);
-  if (isNaN(hg) || isNaN(ag) || hg < 0 || ag < 0 || hg > 15 || ag > 15) {
+  var hg = homeVal;
+  var ag = awayVal;
+  if (hg < 0 || ag < 0 || hg > WHEEL_MAX || ag > WHEEL_MAX) {
     var err = document.getElementById("err");
     err.style.display = "";
-    err.textContent = "התוצאה חייבת להיות שני מספרים בין 0 ל-15.";
+    err.textContent = "התוצאה חייבת להיות שני מספרים בין 0 ל-" + WHEEL_MAX + ".";
     return;
   }
   if (!tg) {
