@@ -300,6 +300,7 @@ document.getElementById("sendBtn").addEventListener("click", function () {
     err2.textContent = "פתחו את הדף דרך הבוט בטלגרם כדי לשלוח הימור.";
     return;
   }
+  document.getElementById("sendBtn").disabled = true;
   try { tg.sendData(JSON.stringify({ type: "bet", home_goals: hg, away_goals: ag, photo_url: myPhoto })); } catch (e) {}
 });
 load();
