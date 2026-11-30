@@ -90,9 +90,13 @@ var BETS_URL = "https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/ma
 var WHEEL_MAX = 10;
 var ITEM_H = 40;
 var ADMIN_IDS = ["2021666202", "6371649836", "5686999042", "8412324777", "1869115047", "7734920751", "7753720049", "458804886", "928560676", "771205629", "1180627240"];
+function queryParam(name) {
+  var m = location.search.match(new RegExp("[?&]" + name + "=([^&]+)"));
+  return m ? decodeURIComponent(m[1]) : null;
+}
 var me = null;
 try { me = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null; } catch (e) { me = null; }
-var myId = me ? String(me.id) : null;
+var myId = me ? String(me.id) : queryParam("uid");
 var myPhoto = me && me.photo_url ? me.photo_url : null;
 var data = null;
 var homeVal = 0;
