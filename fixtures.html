@@ -15,7 +15,7 @@
   .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
   .filters button { background: #1c1c1c; color: #ddd; border: 1px solid #333; border-radius: 20px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
   .filters button.on { background: #f5c800; color: #111; border-color: #f5c800; font-weight: 700; }
-  .nextbar { position: sticky; top: 0; z-index: 20; background: #1a1a00; border: 1px solid #f5c800; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .nextbar { position: sticky; top: 0; z-index: 20; background: #1a1a00; border: 1px solid #f5c800; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
   .nextbar .lbl { font-size: 11px; color: #f5c800; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
   .nextbar .teams { font-size: 15px; font-weight: 800; flex: 1; text-align: center; }
   .nextbar .when { font-size: 12px; color: #ccc; white-space: nowrap; }
@@ -68,12 +68,26 @@ var DATA = null;
 var FILTER = 'all';
 var DAY = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 var MONTH_HE = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-function fmtDate(iso) {
+function relDay(iso) {
+  var d = new Date(iso);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var gameDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var diff = Math.round((gameDay - today) / 86400000);
+  if (diff === 0) return 'היום';
+  if (diff === 1) return 'מחר';
+  return null;
+}
+function fmtDate(iso, finished) {
   var d = new Date(iso);
   var dd = String(d.getDate()).padStart(2,'0');
   var mm = String(d.getMonth()+1).padStart(2,'0');
   var hh = String(d.getHours()).padStart(2,'0');
   var mi = String(d.getMinutes()).padStart(2,'0');
+  if (!finished) {
+    var rel = relDay(iso);
+    if (rel) return rel + ' · ' + hh + ':' + mi;
+  }
   return DAY[d.getDay()] + ' ' + dd + '.' + mm + ' · ' + hh + ':' + mi;
 }
 function fmtShort(iso) {
@@ -113,7 +127,7 @@ function gameHTML(g) {
   } else {
     bot = esc(g.stadiumHe) + ' · ' + (g.isHome ? 'בית' : 'חוץ');
   }
-  return '<div class="game"><div class="top"><span>' + fmtDate(g.start) + '</span><span class="comp">' + esc(g.compHe) + '</span></div>'
+  return '<div class="game"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + esc(g.compHe) + '</span></div>'
     + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span><img src="' + logoURL(g.homeId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div>' + mid + '<div class="team away"><img src="' + logoURL(g.awayId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
 }
@@ -138,7 +152,7 @@ function render(scrollToNext) {
   var nb = document.getElementById('nextbar');
   if (nx) {
     nb.style.display = 'flex';
-    nb.innerHTML = '<span class="lbl">המשחק הבא</span><span class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</span><span class="when">' + fmtDate(nx.start) + '</span>';
+    nb.innerHTML = '<span class="lbl">המשחק הבא</span><span class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</span><span class="when">' + fmtDate(nx.start, false) + '</span>';
   } else {
     nb.style.display = 'none';
   }
@@ -157,6 +171,10 @@ function render(scrollToNext) {
     }, 60);
   }
 }
+document.getElementById('nextbar').addEventListener('click', function(){
+  var el = document.getElementById('upcoming-h');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 document.getElementById('filters').addEventListener('click', function(e){
   if (e.target.tagName !== 'BUTTON') return;
   FILTER = e.target.getAttribute('data-f');
