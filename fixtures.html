@@ -19,12 +19,7 @@
   .nextbar .lbl { font-size: 11px; color: #f5c800; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
   .nextbar .teams { font-size: 15px; font-weight: 800; flex: 1; text-align: center; }
   .nextbar .when { font-size: 12px; color: #ccc; white-space: nowrap; }
-  .nextcard { background: linear-gradient(135deg, #1a1a00, #2a2400); border: 1px solid #f5c800; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 18px; scroll-margin-top: 70px; }
-  .nextcard .lbl { font-size: 12px; color: #f5c800; font-weight: 700; letter-spacing: 1px; }
-  .nextcard .teams { font-size: 21px; font-weight: 800; margin: 8px 0 4px; }
-  .nextcard .meta { font-size: 14px; color: #bbb; }
-  .nextcard .cd { font-size: 15px; color: #f5c800; margin-top: 8px; font-weight: 700; }
-  h2 { font-size: 17px; color: #f5c800; margin: 18px 0 8px; }
+  h2 { font-size: 17px; color: #f5c800; margin: 18px 0 8px; scroll-margin-top: 70px; }
   .month { font-size: 16px; font-weight: 800; color: #f5c800; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #2a2a2a; }
   .game { background: #161616; border: 1px solid #262626; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
   .game .top { display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; }
@@ -64,8 +59,7 @@
 <div class="nextbar" id="nextbar" style="display:none"></div>
 <h2>תוצאות</h2>
 <div id="past"></div>
-<div id="next-anchor"></div>
-<h2>משחקים הבאים</h2>
+<h2 id="upcoming-h">משחקים הבאים</h2>
 <div id="upcoming"></div>
 <div id="err">לא הצלחתי לטעון את לוח המשחקים. נסו שוב מאוחר יותר.</div>
 <footer id="updated"></footer>
@@ -108,13 +102,6 @@ function resultClass(g) {
   if (bs < os) return ['res-l','הפסד'];
   return ['res-d','תיקו'];
 }
-function countdown(iso) {
-  var diff = new Date(iso) - new Date();
-  if (diff <= 0) return '';
-  var days = Math.floor(diff/86400000);
-  var hrs = Math.floor(diff%86400000/3600000);
-  return 'עוד ' + days + ' ימים ו-' + hrs + ' שעות';
-}
 function gameHTML(g) {
   var mid = g.finished
     ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + '</div>'
@@ -156,13 +143,6 @@ function render(scrollToNext) {
     nb.style.display = 'none';
   }
   document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
-  var na = document.getElementById('next-anchor');
-  if (nx) {
-    var cd = countdown(nx.start);
-    na.innerHTML = '<div class="nextcard"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div>' + (cd ? '<div class="cd">' + cd + '</div>' : '') + '</div>';
-  } else {
-    na.innerHTML = '';
-  }
   document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
   var creditHTML = '<div class="credit"><span>Beitar News</span><span class="sep">|</span><span dir="rtl">חדשות בית״ר</span><span>🗞️</span></div>';
   if (DATA.generatedAt) {
@@ -172,7 +152,7 @@ function render(scrollToNext) {
   }
   if (scrollToNext && nx) {
     setTimeout(function(){
-      var el = na.querySelector('.nextcard');
+      var el = document.getElementById('upcoming-h');
       if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
     }, 60);
   }
