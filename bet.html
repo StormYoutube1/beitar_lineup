@@ -100,7 +100,8 @@ function showLock() { document.getElementById("lock").style.display = "flex"; }
 function checkMember() {
   if (!myId) { isMember = false; showLock(); return; }
   fetch(MEMBER_URL + "?uid=" + encodeURIComponent(myId), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
-    isMember = !!(j && j.member);
+    if (!j || typeof j.member !== "boolean") { return; }
+    isMember = !!j.member;
     if (!isMember) { showLock(); }
   }).catch(function () {});
 }
