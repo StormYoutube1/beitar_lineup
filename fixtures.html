@@ -125,7 +125,7 @@ function logoHTML(id, qualified) {
 }
 function gameHTML(g) {
   var mid = g.finished
-    ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + (g.penHome != null ? '<span class="pens">(' + g.penHome + '-' + g.penAway + ' בפנדלים)</span>' : '') + '</div>'
+    ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + (g.penHome != null ? '<span class="pens">(' + g.penAway + '-' + g.penHome + ' בפנדלים)</span>' : '') + '</div>'
     : '<div class="vs">נגד</div>';
   var bot = '';
   if (g.finished) {
