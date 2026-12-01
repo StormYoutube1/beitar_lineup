@@ -108,6 +108,10 @@ function logoURL(id) {
   return 'logos/opp-' + id + '.png';
 }
 function resultClass(g) {
+  if (g.isKnockout && g.qualifiedId) {
+    if (g.qualifiedId === 559) return ['res-w','ניצחון'];
+    return ['res-l','הפסד'];
+  }
   var bs = g.isHome ? g.homeScore : g.awayScore;
   var os = g.isHome ? g.awayScore : g.homeScore;
   if (bs > os) return ['res-w','ניצחון'];
