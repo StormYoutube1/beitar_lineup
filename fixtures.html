@@ -6,18 +6,24 @@
 <title>לוח המשחקים - בית״ר ירושלים</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0c0c0c; color: #f2f2f2; font-family: -apple-system, "Segoe UI", Arial, sans-serif; padding: 16px 14px 40px; }
-  header { text-align: center; margin-bottom: 14px; }
-  header h1 { font-size: 24px; color: #f5c800; letter-spacing: .5px; }
-  header p { font-size: 13px; color: #9a9a9a; margin-top: 4px; }
-  .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  body { background: #0c0c0c; color: #f2f2f2; font-family: -apple-system, "Segoe UI", Arial, sans-serif; padding: 0 14px 40px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 0 12px; }
+  header img.logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #f5c800; }
+  header .titles { flex: 1; }
+  header h1 { font-size: 23px; color: #f5c800; letter-spacing: .5px; }
+  header p { font-size: 13px; color: #9a9a9a; margin-top: 2px; }
+  .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
   .filters button { background: #1c1c1c; color: #ddd; border: 1px solid #333; border-radius: 20px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
   .filters button.on { background: #f5c800; color: #111; border-color: #f5c800; font-weight: 700; }
-  .next { background: linear-gradient(135deg, #1a1a00, #2a2400); border: 1px solid #f5c800; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 18px; }
-  .next .lbl { font-size: 12px; color: #f5c800; font-weight: 700; letter-spacing: 1px; }
-  .next .teams { font-size: 21px; font-weight: 800; margin: 8px 0 4px; }
-  .next .meta { font-size: 14px; color: #bbb; }
-  .next .cd { font-size: 15px; color: #f5c800; margin-top: 8px; font-weight: 700; }
+  .nextbar { position: sticky; top: 0; z-index: 20; background: #1a1a00; border: 1px solid #f5c800; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .nextbar .lbl { font-size: 11px; color: #f5c800; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+  .nextbar .teams { font-size: 15px; font-weight: 800; flex: 1; text-align: center; }
+  .nextbar .when { font-size: 12px; color: #ccc; white-space: nowrap; }
+  .nextcard { background: linear-gradient(135deg, #1a1a00, #2a2400); border: 1px solid #f5c800; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 18px; scroll-margin-top: 70px; }
+  .nextcard .lbl { font-size: 12px; color: #f5c800; font-weight: 700; letter-spacing: 1px; }
+  .nextcard .teams { font-size: 21px; font-weight: 800; margin: 8px 0 4px; }
+  .nextcard .meta { font-size: 14px; color: #bbb; }
+  .nextcard .cd { font-size: 15px; color: #f5c800; margin-top: 8px; font-weight: 700; }
   h2 { font-size: 17px; color: #f5c800; margin: 18px 0 8px; }
   .month { font-size: 16px; font-weight: 800; color: #f5c800; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #2a2a2a; }
   .game { background: #161616; border: 1px solid #262626; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
@@ -43,8 +49,11 @@
 </head>
 <body>
 <header>
-  <h1>לוח המשחקים</h1>
-  <p>בית״ר ירושלים - עונת 2026/27</p>
+  <div class="titles">
+    <h1>לוח המשחקים</h1>
+    <p>בית״ר ירושלים - עונת 2026/27</p>
+  </div>
+  <img class="logo" src="logos/channel-logo.jpg" alt="Beitar News">
 </header>
 <div class="filters" id="filters">
   <button data-f="all" class="on">הכל</button>
@@ -52,11 +61,12 @@
   <button data-f="גביע המדינה">גביע המדינה</button>
   <button data-f="גביע הטוטו">גביע הטוטו</button>
 </div>
-<div id="next"></div>
-<h2>משחקים הבאים</h2>
-<div id="upcoming"></div>
+<div class="nextbar" id="nextbar" style="display:none"></div>
 <h2>תוצאות</h2>
 <div id="past"></div>
+<div id="next-anchor"></div>
+<h2>משחקים הבאים</h2>
+<div id="upcoming"></div>
 <div id="err">לא הצלחתי לטעון את לוח המשחקים. נסו שוב מאוחר יותר.</div>
 <footer id="updated"></footer>
 <script>
@@ -98,6 +108,13 @@ function resultClass(g) {
   if (bs < os) return ['res-l','הפסד'];
   return ['res-d','תיקו'];
 }
+function countdown(iso) {
+  var diff = new Date(iso) - new Date();
+  if (diff <= 0) return '';
+  var days = Math.floor(diff/86400000);
+  var hrs = Math.floor(diff%86400000/3600000);
+  return 'עוד ' + days + ' ימים ו-' + hrs + ' שעות';
+}
 function gameHTML(g) {
   var mid = g.finished
     ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + '</div>'
@@ -123,32 +140,41 @@ function groupedHTML(list) {
   });
   return html;
 }
-function render() {
+function nextGame() {
+  var list = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
+  return list.length ? list[0] : null;
+}
+function render(scrollToNext) {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
   var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); }).reverse();
-  var nx = DATA.games.filter(function(g){ return !g.finished; })[0];
-  var nh = document.getElementById('next');
-  if (nx && FILTER==='all') {
-    var d = new Date(nx.start);
-    var now = new Date();
-    var diff = d - now;
-    var cd = '';
-    if (diff > 0) {
-      var days = Math.floor(diff/86400000);
-      var hrs = Math.floor(diff%86400000/3600000);
-      cd = 'עוד ' + days + ' ימים ו-' + hrs + ' שעות';
-    }
-    nh.innerHTML = '<div class="next"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div><div class="cd">' + cd + '</div></div>';
+  var nx = nextGame();
+  var nb = document.getElementById('nextbar');
+  if (nx) {
+    nb.style.display = 'flex';
+    nb.innerHTML = '<span class="lbl">המשחק הבא</span><span class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</span><span class="when">' + fmtDate(nx.start) + '</span>';
   } else {
-    nh.innerHTML = '';
+    nb.style.display = 'none';
+  }
+  document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
+  var na = document.getElementById('next-anchor');
+  if (nx) {
+    var cd = countdown(nx.start);
+    na.innerHTML = '<div class="nextcard"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div>' + (cd ? '<div class="cd">' + cd + '</div>' : '') + '</div>';
+  } else {
+    na.innerHTML = '';
   }
   document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
-  document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
   var creditHTML = '<div class="credit"><span>Beitar News</span><span class="sep">|</span><span dir="rtl">חדשות בית״ר</span><span>🗞️</span></div>';
   if (DATA.generatedAt) {
     document.getElementById('updated').innerHTML = creditHTML + '<div>עודכן: ' + fmtShort(DATA.generatedAt) + '</div>';
   } else {
     document.getElementById('updated').innerHTML = creditHTML;
+  }
+  if (scrollToNext && nx) {
+    setTimeout(function(){
+      var el = na.querySelector('.nextcard');
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }, 60);
   }
 }
 document.getElementById('filters').addEventListener('click', function(e){
@@ -156,11 +182,11 @@ document.getElementById('filters').addEventListener('click', function(e){
   FILTER = e.target.getAttribute('data-f');
   var btns = this.querySelectorAll('button');
   for (var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i]===e.target);
-  render();
+  render(true);
 });
 fetch('fixtures.json', { cache: 'no-store' })
   .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-  .then(function(d){ DATA = d; render(); })
+  .then(function(d){ DATA = d; render(true); })
   .catch(function(){ document.getElementById('err').style.display = 'block'; });
 </script>
 </body>
