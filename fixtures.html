@@ -29,6 +29,9 @@
   .game .team.home { justify-content: flex-end; text-align: right; }
   .game .team.away { justify-content: flex-start; text-align: left; }
   .game .team img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
+  .game .team .logo-wrap { position: relative; display: inline-block; flex-shrink: 0; }
+  .game .team .logo-wrap img { display: block; }
+  .game .team .logo-wrap .adv { position: absolute; top: -7px; right: -7px; width: 16px; height: 16px; background: #15803d; color: #fff; border-radius: 50%; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
   .game .score { font-size: 20px; font-weight: 800; color: #8a6d00; min-width: 70px; text-align: center; flex-shrink: 0; }
   .game .vs { font-size: 14px; color: #999; min-width: 70px; text-align: center; flex-shrink: 0; }
   .game .bot { font-size: 13px; color: #666; }
@@ -116,6 +119,10 @@ function resultClass(g) {
   if (bs < os) return ['res-l','הפסד'];
   return ['res-d','תיקו'];
 }
+function logoHTML(id, qualified) {
+  var badge = qualified ? '<span class="adv">✓</span>' : '';
+  return '<span class="logo-wrap"><img src="' + logoURL(id) + '" alt="" loading="lazy" onerror="this.parentElement.style.visibility=\'hidden\'">' + badge + '</span>';
+}
 function gameHTML(g) {
   var mid = g.finished
     ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + '</div>'
@@ -127,8 +134,11 @@ function gameHTML(g) {
   } else {
     bot = esc(g.stadiumHe) + ' · ' + (g.isHome ? 'בית' : 'חוץ');
   }
-  return '<div class="game"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + esc(g.compHe) + '</span></div>'
-    + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span><img src="' + logoURL(g.homeId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div>' + mid + '<div class="team away"><img src="' + logoURL(g.awayId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>' + esc(g.awayHe) + '</span></div></div>'
+  var compLabel = esc(g.compHe) + (g.roundLabel ? ' · ' + esc(g.roundLabel) : '');
+  var homeAdv = g.finished && g.isKnockout && g.qualifiedId === g.homeId;
+  var awayAdv = g.finished && g.isKnockout && g.qualifiedId === g.awayId;
+  return '<div class="game"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + compLabel + '</span></div>'
+    + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span>' + logoHTML(g.homeId, homeAdv) + '</div>' + mid + '<div class="team away">' + logoHTML(g.awayId, awayAdv) + '<span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
 }
 function groupedHTML(list) {
