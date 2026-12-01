@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>לוח המשחקים — בית״ר ירושלים</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0c0c0c; color: #f2f2f2; font-family: -apple-system, "Segoe UI", Arial, sans-serif; padding: 16px 14px 40px; }
+  header { text-align: center; margin-bottom: 14px; }
+  header h1 { font-size: 24px; color: #f5c800; letter-spacing: .5px; }
+  header p { font-size: 13px; color: #9a9a9a; margin-top: 4px; }
+  .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .filters button { background: #1c1c1c; color: #ddd; border: 1px solid #333; border-radius: 20px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .filters button.on { background: #f5c800; color: #111; border-color: #f5c800; font-weight: 700; }
+  .next { background: linear-gradient(135deg, #1a1a00, #2a2400); border: 1px solid #f5c800; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 18px; }
+  .next .lbl { font-size: 12px; color: #f5c800; font-weight: 700; letter-spacing: 1px; }
+  .next .teams { font-size: 21px; font-weight: 800; margin: 8px 0 4px; }
+  .next .meta { font-size: 14px; color: #bbb; }
+  .next .cd { font-size: 15px; color: #f5c800; margin-top: 8px; font-weight: 700; }
+  h2 { font-size: 17px; color: #f5c800; margin: 18px 0 8px; }
+  .game { background: #161616; border: 1px solid #262626; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .game .top { display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; }
+  .game .comp { color: #f5c800; font-weight: 700; }
+  .game .mid { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
+  .game .team { font-size: 16px; font-weight: 700; flex: 1; }
+  .game .team.home { text-align: right; }
+  .game .team.away { text-align: left; }
+  .game .score { font-size: 20px; font-weight: 800; color: #f5c800; min-width: 70px; text-align: center; }
+  .game .vs { font-size: 14px; color: #888; min-width: 70px; text-align: center; }
+  .game .bot { font-size: 13px; color: #9a9a9a; }
+  .game .res-w { color: #4ade80; font-weight: 700; }
+  .game .res-d { color: #facc15; font-weight: 700; }
+  .game .res-l { color: #f87171; font-weight: 700; }
+  .empty { text-align: center; color: #888; padding: 20px 0; font-size: 14px; }
+  footer { text-align: center; color: #666; font-size: 12px; margin-top: 24px; }
+  #err { display: none; text-align: center; color: #f87171; padding: 30px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>לוח המשחקים</h1>
+  <p>בית״ר ירושלים — עונת 2026/27</p>
+</header>
+<div class="filters" id="filters">
+  <button data-f="all" class="on">הכל</button>
+  <button data-f="ליגת העל">ליגת העל</button>
+  <button data-f="גביע המדינה">גביע המדינה</button>
+  <button data-f="גביע הטוטו">גביע הטוטו</button>
+</div>
+<div id="next"></div>
+<h2>משחקים הבאים</h2>
+<div id="upcoming"></div>
+<h2>תוצאות</h2>
+<div id="past"></div>
+<div id="err">לא הצלחתי לטעון את לוח המשחקים. נסו שוב מאוחר יותר.</div>
+<footer id="updated"></footer>
+<script>
+var DATA = null;
+var FILTER = 'all';
+var DAY = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function fmtDate(iso) {
+  var d = new Date(iso);
+  var dd = String(d.getDate()).padStart(2,'0');
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var hh = String(d.getHours()).padStart(2,'0');
+  var mi = String(d.getMinutes()).padStart(2,'0');
+  return DAY[d.getDay()] + ' ' + dd + '.' + mm + ' · ' + hh + ':' + mi;
+}
+function fmtShort(iso) {
+  var d = new Date(iso);
+  var dd = String(d.getDate()).padStart(2,'0');
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  return dd + '.' + mm;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function resultClass(g) {
+  var bs = g.isHome ? g.homeScore : g.awayScore;
+  var os = g.isHome ? g.awayScore : g.homeScore;
+  if (bs > os) return ['res-w','ניצחון'];
+  if (bs < os) return ['res-l','הפסד'];
+  return ['res-d','תיקו'];
+}
+function gameHTML(g) {
+  var mid = g.finished
+    ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + '</div>'
+    : '<div class="vs">נגד</div>';
+  var bot = '';
+  if (g.finished) {
+    var rc = resultClass(g);
+    bot = '<span class="' + rc[0] + '">' + rc[1] + '</span> · ' + esc(g.stadiumHe);
+  } else {
+    bot = esc(g.stadiumHe) + ' · ' + (g.isHome ? 'בית' : 'חוץ');
+  }
+  return '<div class="game"><div class="top"><span>' + fmtDate(g.start) + '</span><span class="comp">' + esc(g.compHe) + '</span></div>'
+    + '<div class="mid"><div class="team home">' + esc(g.homeHe) + '</div>' + mid + '<div class="team away">' + esc(g.awayHe) + '</div></div>'
+    + '<div class="bot">' + bot + '</div></div>';
+}
+function render() {
+  var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
+  var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); }).reverse();
+  var nx = DATA.games.filter(function(g){ return !g.finished; })[0];
+  var nh = document.getElementById('next');
+  if (nx && FILTER==='all') {
+    var d = new Date(nx.start);
+    var now = new Date();
+    var diff = d - now;
+    var cd = '';
+    if (diff > 0) {
+      var days = Math.floor(diff/86400000);
+      var hrs = Math.floor(diff%86400000/3600000);
+      cd = 'עוד ' + days + ' ימים ו-' + hrs + ' שעות';
+    }
+    nh.innerHTML = '<div class="next"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' — ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div><div class="cd">' + cd + '</div></div>';
+  } else {
+    nh.innerHTML = '';
+  }
+  document.getElementById('upcoming').innerHTML = up.length ? up.map(gameHTML).join('') : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
+  document.getElementById('past').innerHTML = past.length ? past.map(gameHTML).join('') : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
+  if (DATA.generatedAt) {
+    var gd = new Date(DATA.generatedAt);
+    document.getElementById('updated').textContent = 'עודכן: ' + fmtShort(DATA.generatedAt) + ' · 🗞️ חדשות בית״ר';
+  }
+}
+document.getElementById('filters').addEventListener('click', function(e){
+  if (e.target.tagName !== 'BUTTON') return;
+  FILTER = e.target.getAttribute('data-f');
+  var btns = this.querySelectorAll('button');
+  for (var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i]===e.target);
+  render();
+});
+fetch('fixtures.json', { cache: 'no-store' })
+  .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+  .then(function(d){ DATA = d; render(); })
+  .catch(function(){ document.getElementById('err').style.display = 'block'; });
+</script>
+</body>
+</html>
