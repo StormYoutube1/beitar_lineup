@@ -133,7 +133,7 @@ function nextGame() {
 }
 function render(scrollToNext) {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
-  var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); }).reverse();
+  var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); });
   var nx = nextGame();
   var nb = document.getElementById('nextbar');
   if (nx) {
