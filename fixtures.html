@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>לוח המשחקים — בית״ר ירושלים</title>
+<title>לוח המשחקים - בית״ר ירושלים</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0c0c0c; color: #f2f2f2; font-family: -apple-system, "Segoe UI", Arial, sans-serif; padding: 16px 14px 40px; }
@@ -19,28 +19,31 @@
   .next .meta { font-size: 14px; color: #bbb; }
   .next .cd { font-size: 15px; color: #f5c800; margin-top: 8px; font-weight: 700; }
   h2 { font-size: 17px; color: #f5c800; margin: 18px 0 8px; }
+  .month { font-size: 16px; font-weight: 800; color: #f5c800; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #2a2a2a; }
   .game { background: #161616; border: 1px solid #262626; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
   .game .top { display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; }
   .game .comp { color: #f5c800; font-weight: 700; }
-  .game .mid { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
-  .game .team { font-size: 16px; font-weight: 700; flex: 1; }
-  .game .team.home { text-align: right; }
-  .game .team.away { text-align: left; }
-  .game .score { font-size: 20px; font-weight: 800; color: #f5c800; min-width: 70px; text-align: center; }
-  .game .vs { font-size: 14px; color: #888; min-width: 70px; text-align: center; }
+  .game .mid { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; gap: 6px; }
+  .game .team { font-size: 15px; font-weight: 700; flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .game .team.home { justify-content: flex-end; text-align: right; }
+  .game .team.away { justify-content: flex-start; text-align: left; }
+  .game .team img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
+  .game .score { font-size: 20px; font-weight: 800; color: #f5c800; min-width: 70px; text-align: center; flex-shrink: 0; }
+  .game .vs { font-size: 14px; color: #888; min-width: 70px; text-align: center; flex-shrink: 0; }
   .game .bot { font-size: 13px; color: #9a9a9a; }
   .game .res-w { color: #4ade80; font-weight: 700; }
   .game .res-d { color: #facc15; font-weight: 700; }
   .game .res-l { color: #f87171; font-weight: 700; }
   .empty { text-align: center; color: #888; padding: 20px 0; font-size: 14px; }
-  footer { text-align: center; color: #666; font-size: 12px; margin-top: 24px; }
+  footer { text-align: center; color: #999; font-size: 13px; margin-top: 24px; line-height: 1.8; }
+  footer .credit { color: #f2f2f2; font-weight: 700; font-size: 14px; }
   #err { display: none; text-align: center; color: #f87171; padding: 30px 10px; }
 </style>
 </head>
 <body>
 <header>
   <h1>לוח המשחקים</h1>
-  <p>בית״ר ירושלים — עונת 2026/27</p>
+  <p>בית״ר ירושלים - עונת 2026/27</p>
 </header>
 <div class="filters" id="filters">
   <button data-f="all" class="on">הכל</button>
@@ -59,6 +62,7 @@
 var DATA = null;
 var FILTER = 'all';
 var DAY = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+var MONTH_HE = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 function fmtDate(iso) {
   var d = new Date(iso);
   var dd = String(d.getDate()).padStart(2,'0');
@@ -73,7 +77,19 @@ function fmtShort(iso) {
   var mm = String(d.getMonth()+1).padStart(2,'0');
   return dd + '.' + mm;
 }
+function monthKey(iso) {
+  var d = new Date(iso);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+function monthLabel(iso) {
+  var d = new Date(iso);
+  return MONTH_HE[d.getMonth()] + ' ' + d.getFullYear();
+}
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function logoURL(id) {
+  if (id === 559) return 'logos/beitar-jerusalem.png';
+  return 'logos/opp-' + id + '.png';
+}
 function resultClass(g) {
   var bs = g.isHome ? g.homeScore : g.awayScore;
   var os = g.isHome ? g.awayScore : g.homeScore;
@@ -93,8 +109,18 @@ function gameHTML(g) {
     bot = esc(g.stadiumHe) + ' · ' + (g.isHome ? 'בית' : 'חוץ');
   }
   return '<div class="game"><div class="top"><span>' + fmtDate(g.start) + '</span><span class="comp">' + esc(g.compHe) + '</span></div>'
-    + '<div class="mid"><div class="team home">' + esc(g.homeHe) + '</div>' + mid + '<div class="team away">' + esc(g.awayHe) + '</div></div>'
+    + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span><img src="' + logoURL(g.homeId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div>' + mid + '<div class="team away"><img src="' + logoURL(g.awayId) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
+}
+function groupedHTML(list) {
+  var html = '';
+  var cur = null;
+  list.forEach(function(g){
+    var k = monthKey(g.start);
+    if (k !== cur) { cur = k; html += '<div class="month">' + monthLabel(g.start) + '</div>'; }
+    html += gameHTML(g);
+  });
+  return html;
 }
 function render() {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
@@ -111,15 +137,16 @@ function render() {
       var hrs = Math.floor(diff%86400000/3600000);
       cd = 'עוד ' + days + ' ימים ו-' + hrs + ' שעות';
     }
-    nh.innerHTML = '<div class="next"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' — ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div><div class="cd">' + cd + '</div></div>';
+    nh.innerHTML = '<div class="next"><div class="lbl">המשחק הבא</div><div class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</div><div class="meta">' + fmtDate(nx.start) + ' · ' + esc(nx.stadiumHe) + ' · ' + esc(nx.compHe) + '</div><div class="cd">' + cd + '</div></div>';
   } else {
     nh.innerHTML = '';
   }
-  document.getElementById('upcoming').innerHTML = up.length ? up.map(gameHTML).join('') : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
-  document.getElementById('past').innerHTML = past.length ? past.map(gameHTML).join('') : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
+  document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
+  document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
   if (DATA.generatedAt) {
-    var gd = new Date(DATA.generatedAt);
-    document.getElementById('updated').textContent = 'עודכן: ' + fmtShort(DATA.generatedAt) + ' · 🗞️ חדשות בית״ר';
+    document.getElementById('updated').innerHTML = '<div class="credit">🗞️ Beitar News | חדשות בית״ר</div><div>עודכן: ' + fmtShort(DATA.generatedAt) + '</div>';
+  } else {
+    document.getElementById('updated').innerHTML = '<div class="credit">🗞️ Beitar News | חדשות בית״ר</div>';
   }
 }
 document.getElementById('filters').addEventListener('click', function(e){
