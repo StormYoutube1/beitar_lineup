@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>הימור תוצאת סיום</title>
+<title>ניחוש תוצאת סיום</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root { --bg: #0e0e10; --surface: #1a1a1e; --text: #ffffff; --muted: #9a9aa0; --gold: #d4af37; --green: #2e7d32; --red: #c62828; }
@@ -50,7 +50,7 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
 <body>
 <div class="wrap">
   <img class="channel-logo" id="channelLogo" src="logos/channel-logo.jpg" alt="">
-  <h1>הימור תוצאת סיום</h1>
+  <h1>ניחוש תוצאת סיום</h1>
   <p class="sub" id="sub">🗞️ חדשות בית״ר | Beitar News</p>
   <div class="card" id="gameCard" style="display:none">
     <div class="teams">
@@ -73,11 +73,11 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
         <button class="step" id="awayDown" type="button" aria-label="פחות">−</button>
       </div>
     </div>
-    <button class="main" id="sendBtn" type="button">שלח הימור</button>
-    <div class="closed" id="closed" style="display:none">ההימורים למשחק הזה נסגרו</div>
+    <button class="main" id="sendBtn" type="button">שלח ניחוש</button>
+    <div class="closed" id="closed" style="display:none">הניחושים למשחק הזה נסגרו</div>
   </div>
   <div class="card">
-    <h2>טבלת המהמרים <span id="count"></span></h2>
+    <h2>טבלת המנחשים <span id="count"></span></h2>
     <div id="table"><div class="empty">טוען…</div></div>
   </div>
   <div class="err" id="err" style="display:none"></div>
@@ -191,7 +191,7 @@ function bindWheel(el) {
 function render() {
   var table = document.getElementById("table");
   var count = document.getElementById("count");
-  if (!data) { table.innerHTML = ""; var d0 = document.createElement("div"); d0.className = "empty"; d0.textContent = "אין משחק פתוח להימורים כרגע."; table.appendChild(d0); count.textContent = ""; return; }
+  if (!data) { table.innerHTML = ""; var d0 = document.createElement("div"); d0.className = "empty"; d0.textContent = "אין משחק פתוח לניחושים כרגע."; table.appendChild(d0); count.textContent = ""; return; }
   var bets = data.bets || {};
   var ids = Object.keys(bets);
   count.textContent = ids.length ? "(" + ids.length + ")" : "";
@@ -204,7 +204,7 @@ function render() {
     return 0;
   });
   table.innerHTML = "";
-  if (!rows.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = "עדיין אין הימורים. היה הראשון!"; table.appendChild(e); }
+  if (!rows.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = "עדיין אין מנחשים. היה הראשון!"; table.appendChild(e); }
   rows.forEach(function (r) {
     var row = document.createElement("div");
     row.className = "row" + (myId && r.id === myId ? " me" : "");
@@ -239,14 +239,14 @@ function render() {
   document.getElementById("awayDown").disabled = locked;
   var sendBtn = document.getElementById("sendBtn");
   sendBtn.disabled = closed;
-  if (bet && !editing) { sendBtn.textContent = "ערוך הימור"; }
-  else if (bet && editing) { sendBtn.textContent = "עדכן הימור"; }
-  else { sendBtn.textContent = "שלח הימור"; }
+  if (bet && !editing) { sendBtn.textContent = "ערוך ניחוש"; }
+  else if (bet && editing) { sendBtn.textContent = "עדכן ניחוש"; }
+  else { sendBtn.textContent = "שלח ניחוש"; }
   document.getElementById("closed").style.display = closed ? "" : "none";
   var mineEl = document.getElementById("mine");
   if (bet) {
     mineEl.style.display = "";
-    mineEl.textContent = "✅ כבר הצבעת! ההימור שלך: " + data.home + " " + bets[myId].home_goals + ", " + data.away + " " + bets[myId].away_goals + (closed ? "" : " - אפשר לערוך עד שעתיים לפני המשחק");
+    mineEl.textContent = "✅ כבר הצבעת! הניחוש שלך: " + data.home + " " + bets[myId].home_goals + ", " + data.away + " " + bets[myId].away_goals + (closed ? "" : " - אפשר לערוך עד שעתיים לפני המשחק");
     if (!wheelsInit) {
       setWheel(hw, bets[myId].home_goals, true);
       setWheel(aw, bets[myId].away_goals, true);
@@ -263,7 +263,7 @@ function applyData(d) {
   setLogo(document.getElementById("awayLogo"), d.away_id);
   var k = parseKickoff(d.kickoff);
   var dl = k ? new Date(k.getTime() - 2 * 60 * 60 * 1000) : null;
-  document.getElementById("deadline").textContent = dl ? "ניתן להמר עד " + fmtDate(dl) : "";
+  document.getElementById("deadline").textContent = dl ? "ניתן לנחש עד " + fmtDate(dl) : "";
   render();
 }
 function loadFromWorker() {
@@ -277,7 +277,7 @@ function load() {
   err.style.display = "none";
   loadFromWorker().then(applyData).catch(function (e) {
     err.style.display = "";
-    err.textContent = "לא הצלחתי לטעון את ההימורים.";
+    err.textContent = "לא הצלחתי לטעון את הניחושים.";
     render();
   });
 }
@@ -305,7 +305,7 @@ document.getElementById("sendBtn").addEventListener("click", function () {
   if (!tg) {
     var err2 = document.getElementById("err");
     err2.style.display = "";
-    err2.textContent = "פתחו את הדף דרך הבוט בטלגרם כדי לשלוח הימור.";
+    err2.textContent = "פתחו את הדף דרך הבוט בטלגרם כדי לשלוח ניחוש.";
     return;
   }
   document.getElementById("sendBtn").disabled = true;
