@@ -45,6 +45,9 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
 .rscore { font-size: 17px; font-weight: 700; color: var(--gold); }
 .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 12px 0; }
 .err { text-align: center; color: var(--red); font-size: 14px; padding: 12px 0; }
+.lock { position: fixed; inset: 0; background: rgba(0,0,0,0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; text-align: center; padding: 24px; }
+.lock .l-ic { font-size: 64px; }
+.lock .l-tx { font-size: 18px; font-weight: 700; margin-top: 14px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -83,10 +86,24 @@ h2 { font-size: 17px; margin: 4px 0 10px; }
   <div class="err" id="err" style="display:none"></div>
   <div style="text-align:center;color:#555;font-size:11px;margin-top:2px">v13</div>
 </div>
+<div class="lock" id="lock" style="display:none">
+  <div class="l-ic">🔒</div>
+  <div class="l-tx">כדי לנחש תוצאה, עליך להצטרף קודם לקבוצה או לערוץ שלנו.</div>
+</div>
 <script>
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 var BETS_URL = "https://beitar-bets.aimuse259.workers.dev/bets.json";
+var MEMBER_URL = "https://beitar-bets.aimuse259.workers.dev/bet-member";
+var isMember = true;
+function showLock() { document.getElementById("lock").style.display = "flex"; }
+function checkMember() {
+  if (!myId) { isMember = false; showLock(); return; }
+  fetch(MEMBER_URL + "?uid=" + encodeURIComponent(myId), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    isMember = !!(j && j.member);
+    if (!isMember) { showLock(); }
+  }).catch(function () {});
+}
 var WHEEL_MAX = 10;
 var ITEM_H = 40;
 var ADMIN_IDS = ["2021666202", "6371649836", "5686999042", "8412324777", "1869115047", "7734920751", "7753720049", "458804886", "928560676", "771205629", "1180627240"];
@@ -292,6 +309,7 @@ document.getElementById("homeDown").addEventListener("click", function () { setW
 document.getElementById("awayUp").addEventListener("click", function () { setWheel(document.getElementById("awayWheel"), awayVal + 1, false); });
 document.getElementById("awayDown").addEventListener("click", function () { setWheel(document.getElementById("awayWheel"), awayVal - 1, false); });
 document.getElementById("sendBtn").addEventListener("click", function () {
+  if (isMember === false) { showLock(); return; }
   if (!data || isClosed()) { return; }
   if (hasBet() && !editing) { editing = true; render(); return; }
   var hg = homeVal;
@@ -321,6 +339,7 @@ document.getElementById("sendBtn").addEventListener("click", function () {
     render();
   }
 });
+checkMember();
 load();
 setInterval(function () { if (!document.hidden) { load(); } }, 5000);
 </script>
