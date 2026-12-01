@@ -219,7 +219,7 @@ function render() {
     } else { av.textContent = initials(r.name); }
     var nm = document.createElement("div");
     nm.className = "rname";
-    nm.textContent = r.name + (ADMIN_IDS.indexOf(r.id) !== -1 ? " ⭐" : "") + (myId && r.id === myId ? " (אתה)" : "");
+    nm.textContent = r.name + (ADMIN_IDS.indexOf(r.id) !== -1 ? " (מנהל)" : "") + (myId && r.id === myId ? " (אתה)" : "");
     var sc = document.createElement("div");
     sc.className = "rscore";
     sc.textContent = r.hg + ":" + r.ag;
