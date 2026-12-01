@@ -246,7 +246,7 @@ function render() {
   var mineEl = document.getElementById("mine");
   if (bet) {
     mineEl.style.display = "";
-    mineEl.textContent = "✅ כבר הצבעת! ההימור שלך: " + data.home + " " + bets[myId].home_goals + ", " + data.away + " " + bets[myId].away_goals + (closed ? "" : " — אפשר לערוך עד שעתיים לפני המשחק");
+    mineEl.textContent = "✅ כבר הצבעת! ההימור שלך: " + data.home + " " + bets[myId].home_goals + ", " + data.away + " " + bets[myId].away_goals + (closed ? "" : " - אפשר לערוך עד שעתיים לפני המשחק");
     if (!wheelsInit) {
       setWheel(hw, bets[myId].home_goals, true);
       setWheel(aw, bets[myId].away_goals, true);
