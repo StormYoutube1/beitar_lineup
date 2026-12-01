@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T23:02:59.694241+00:00",
+ "generatedAt": "2026-12-01T23:16:39.033110+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -19,7 +19,7 @@
    "roundLabel": "רבע גמר",
    "isKnockout": true,
    "qualifiedId": 567,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון מרים",
    "isHome": true
   },
   {
@@ -59,7 +59,7 @@
    "roundLabel": "מוקדמות 2",
    "isKnockout": true,
    "qualifiedId": 559,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון איליה אואנה",
    "isHome": true
   },
   {
@@ -79,7 +79,7 @@
    "roundLabel": "מוקדמות 3",
    "isKnockout": true,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון איליה אואנה",
    "isHome": true
   },
   {
@@ -119,7 +119,7 @@
    "roundLabel": "פלייאוף דירוג",
    "isKnockout": true,
    "qualifiedId": 559,
-   "stadiumHe": "אצטדיון רמת גן",
+   "stadiumHe": "אצטדיון רחובות",
    "isHome": false
   },
   {
@@ -139,7 +139,7 @@
    "roundLabel": "מחזור 2",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון בלומפילד",
    "isHome": true
   },
   {
@@ -199,7 +199,7 @@
    "roundLabel": "מחזור 4",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון בלומפילד",
    "isHome": true
   },
   {
@@ -219,7 +219,7 @@
    "roundLabel": "מחזור 5",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון טדי",
+   "stadiumHe": "אצטדיון בלומפילד",
    "isHome": true
   },
   {
@@ -239,7 +239,7 @@
    "roundLabel": "מחזור 6",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון רמת גן",
+   "stadiumHe": "אצטדיון רחובות",
    "isHome": false
   },
   {
@@ -319,7 +319,7 @@
    "roundLabel": "מחזור 10",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון עירוני טבריה",
+   "stadiumHe": "אצטדיון ברל",
    "isHome": false
   },
   {
@@ -419,7 +419,7 @@
    "roundLabel": "מחזור 15",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון נתניה",
+   "stadiumHe": "אצטדיון מרים",
    "isHome": false
   },
   {
@@ -579,7 +579,7 @@
    "roundLabel": "מחזור 22",
    "isKnockout": false,
    "qualifiedId": null,
-   "stadiumHe": "אצטדיון קרית שמונה",
+   "stadiumHe": "אצטדיון מרים",
    "isHome": false
   },
   {
