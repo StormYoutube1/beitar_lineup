@@ -33,6 +33,7 @@
   .game .team .logo-wrap img { display: block; }
   .game .team .logo-wrap .adv { position: absolute; top: -7px; right: -7px; width: 16px; height: 16px; background: #15803d; color: #fff; border-radius: 50%; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
   .game .score { font-size: 20px; font-weight: 800; color: #8a6d00; min-width: 70px; text-align: center; flex-shrink: 0; }
+  .game .score .pens { display: block; font-size: 12px; font-weight: 700; color: #8a6d00; }
   .game .vs { font-size: 14px; color: #999; min-width: 70px; text-align: center; flex-shrink: 0; }
   .game .bot { font-size: 13px; color: #666; }
   .game .res-w { color: #15803d; font-weight: 700; }
@@ -124,7 +125,7 @@ function logoHTML(id, qualified) {
 }
 function gameHTML(g) {
   var mid = g.finished
-    ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + '</div>'
+    ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + (g.penHome != null ? '<span class="pens">(' + g.penHome + '-' + g.penAway + ' בפנדלים)</span>' : '') + '</div>'
     : '<div class="vs">נגד</div>';
   var bot = '';
   if (g.finished) {
