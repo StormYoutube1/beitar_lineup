@@ -53,13 +53,7 @@
   </div>
   <img class="logo" src="logos/channel-logo.jpg" alt="Beitar News">
 </header>
-<div class="filters" id="filters">
-  <button data-f="all" class="on">הכל</button>
-  <button data-f="ליגת העל">ליגת העל</button>
-  <button data-f="גביע המדינה">גביע המדינה</button>
-  <button data-f="גביע הטוטו">גביע הטוטו</button>
-  <button data-f="הקונפרנס ליג">אירופה</button>
-</div>
+<div class="filters" id="filters"></div>
 <div class="nextbar" id="nextbar" style="display:none"></div>
 <h2>תוצאות</h2>
 <div id="past"></div>
@@ -156,6 +150,25 @@ function nextGame() {
   var list = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
   return list.length ? list[0] : null;
 }
+var COMP_ORDER = ['ליגת העל', 'גביע המדינה', 'גביע הטוטו', 'הקונפרנס ליג'];
+function buildFilters() {
+  var seen = {};
+  var comps = [];
+  DATA.games.forEach(function(g){
+    if (!seen[g.compHe]) { seen[g.compHe] = true; comps.push(g.compHe); }
+  });
+  comps.sort(function(a, b){
+    var ia = COMP_ORDER.indexOf(a), ib = COMP_ORDER.indexOf(b);
+    if (ia === -1) ia = 99;
+    if (ib === -1) ib = 99;
+    return ia - ib;
+  });
+  var html = '<button data-f="all" class="on">הכל</button>';
+  comps.forEach(function(c){
+    html += '<button data-f="' + esc(c) + '">' + esc(c) + '</button>';
+  });
+  document.getElementById('filters').innerHTML = html;
+}
 function render(scrollToNext) {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
   var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); });
@@ -195,7 +208,7 @@ document.getElementById('filters').addEventListener('click', function(e){
 });
 fetch('fixtures.json', { cache: 'no-store' })
   .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-  .then(function(d){ DATA = d; render(true); })
+  .then(function(d){ DATA = d; buildFilters(); render(true); })
   .catch(function(){ document.getElementById('err').style.display = 'block'; });
 </script>
 </body>
