@@ -88,7 +88,7 @@ function relDay(iso) {
   if (diff === 1) return 'מחר';
   return null;
 }
-function fmtDate(iso, finished) {
+function fmtDate(iso, finished, timeTbd) {
   var d = new Date(iso);
   var dd = String(d.getDate()).padStart(2,'0');
   var mm = String(d.getMonth()+1).padStart(2,'0');
@@ -96,6 +96,7 @@ function fmtDate(iso, finished) {
   var mi = String(d.getMinutes()).padStart(2,'0');
   if (!finished) {
     var rel = relDay(iso);
+    if (timeTbd) return (rel ? rel + ' · ' : DAY[d.getDay()] + ' ' + dd + '.' + mm + ' · ') + 'השעה טרם נקבעה';
     if (rel) return rel + ' · ' + hh + ':' + mi;
   }
   return DAY[d.getDay()] + ' ' + dd + '.' + mm + ' · ' + hh + ':' + mi;
@@ -148,7 +149,7 @@ function gameHTML(g, isNext) {
   var compLabel = esc(g.compHe) + (g.roundLabel ? ' · ' + esc(g.roundLabel) : '');
   var homeAdv = g.finished && g.isKnockout && g.qualifiedId === g.homeId;
   var awayAdv = g.finished && g.isKnockout && g.qualifiedId === g.awayId;
-  return '<div class="game' + (isNext ? ' next' : '') + '"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + compLabel + '</span></div>'
+  return '<div class="game' + (isNext ? ' next' : '') + '"><div class="top"><span>' + fmtDate(g.start, g.finished, g.timeTbd) + '</span><span class="comp">' + compLabel + '</span></div>'
     + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span>' + logoHTML(g.homeId, homeAdv) + '</div>' + mid + '<div class="team away">' + logoHTML(g.awayId, awayAdv) + '<span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
 }
@@ -206,7 +207,7 @@ function render(scrollToNext) {
   var nb = document.getElementById('nextbar');
   if (nx) {
     nb.style.display = 'flex';
-    nb.innerHTML = '<span class="lbl">המשחק הבא</span><span class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</span><span class="when">' + fmtDate(nx.start, false) + '</span>';
+    nb.innerHTML = '<span class="lbl">המשחק הבא</span><span class="teams">' + esc(nx.homeHe) + ' - ' + esc(nx.awayHe) + '</span><span class="when">' + fmtDate(nx.start, false, nx.timeTbd) + '</span>';
   } else {
     nb.style.display = 'none';
   }
