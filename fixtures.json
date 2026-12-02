@@ -1,10 +1,11 @@
 {
- "generatedAt": "2026-12-01T23:18:55.340673+00:00",
+ "generatedAt": "2026-12-02T11:31:03.304351+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
    "id": 4738904,
    "start": "2026-07-18T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -27,6 +28,7 @@
   {
    "id": 4738792,
    "start": "2026-07-23T16:30:00+00:00",
+   "timeTbd": false,
    "home": "AEK Larnaca",
    "homeHe": "אא״ק לרנקה",
    "homeId": 2274,
@@ -49,6 +51,7 @@
   {
    "id": 4738793,
    "start": "2026-07-30T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -71,6 +74,7 @@
   {
    "id": 4800230,
    "start": "2026-08-06T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -93,6 +97,7 @@
   {
    "id": 4800231,
    "start": "2026-08-13T18:30:00+00:00",
+   "timeTbd": false,
    "home": "Austria Vienna",
    "homeHe": "אוסטריה וינה",
    "homeId": 1740,
@@ -115,6 +120,7 @@
   {
    "id": 4807672,
    "start": "2026-08-17T17:00:00+00:00",
+   "timeTbd": false,
    "home": "Hapoel Ramat Gan",
    "homeHe": "הפועל רמת גן",
    "homeId": 574,
@@ -137,6 +143,7 @@
   {
    "id": 4739349,
    "start": "2026-08-29T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -159,6 +166,7 @@
   {
    "id": 4738772,
    "start": "2026-09-03T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Hapoel Tel Aviv",
    "homeHe": "הפועל תל אביב",
    "homeId": 567,
@@ -181,6 +189,7 @@
   {
    "id": 4739337,
    "start": "2026-09-07T17:15:00+00:00",
+   "timeTbd": false,
    "home": "Bnei Sakhnin",
    "homeHe": "בני סכנין",
    "homeId": 561,
@@ -203,6 +212,7 @@
   {
    "id": 4739336,
    "start": "2026-09-15T17:00:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -225,6 +235,7 @@
   {
    "id": 4739323,
    "start": "2026-09-19T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -247,6 +258,7 @@
   {
    "id": 4739321,
    "start": "2026-10-11T17:15:00+00:00",
+   "timeTbd": false,
    "home": "Hapoel Ramat Gan",
    "homeHe": "הפועל רמת גן",
    "homeId": 574,
@@ -269,6 +281,7 @@
   {
    "id": 4739311,
    "start": "2026-10-19T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -291,6 +304,7 @@
   {
    "id": 4739306,
    "start": "2026-10-25T18:15:00+00:00",
+   "timeTbd": false,
    "home": "Hapoel Petah Tikva",
    "homeHe": "הפועל פתח תקוה",
    "homeId": 571,
@@ -313,6 +327,7 @@
   {
    "id": 4739297,
    "start": "2026-10-31T13:00:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -335,6 +350,7 @@
   {
    "id": 4739291,
    "start": "2026-11-07T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Ironi Tiberias",
    "homeHe": "עירוני טבריה",
    "homeId": 606,
@@ -357,6 +373,7 @@
   {
    "id": 4739284,
    "start": "2026-11-28T18:15:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -379,6 +396,7 @@
   {
    "id": 4739276,
    "start": "2026-12-02T18:30:00+00:00",
+   "timeTbd": false,
    "home": "Maccabi Haifa",
    "homeHe": "מכבי חיפה",
    "homeId": 562,
@@ -401,6 +419,7 @@
   {
    "id": 4739271,
    "start": "2026-12-06T18:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -423,6 +442,7 @@
   {
    "id": 4739260,
    "start": "2026-12-14T18:30:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -445,6 +465,7 @@
   {
    "id": 4739258,
    "start": "2026-12-19T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Maccabi Netanya",
    "homeHe": "מכבי נתניה",
    "homeId": 560,
@@ -467,6 +488,7 @@
   {
    "id": 4886921,
    "start": "2026-12-26T17:00:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -489,6 +511,7 @@
   {
    "id": 4739246,
    "start": "2026-12-29T18:00:00+00:00",
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -511,6 +534,7 @@
   {
    "id": 4739245,
    "start": "2027-01-02T17:30:00+00:00",
+   "timeTbd": false,
    "home": "Maccabi Petah Tikva",
    "homeHe": "מכבי פתח תקוה",
    "homeId": 564,
@@ -533,6 +557,7 @@
   {
    "id": 4739232,
    "start": "2027-01-09T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Hapoel Haifa",
    "homeHe": "הפועל חיפה",
    "homeId": 575,
@@ -555,6 +580,7 @@
   {
    "id": 4739230,
    "start": "2027-01-16T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -577,6 +603,7 @@
   {
    "id": 4739219,
    "start": "2027-01-23T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Maccabi Tel Aviv",
    "homeHe": "מכבי תל אביב",
    "homeId": 566,
@@ -599,6 +626,7 @@
   {
    "id": 4739215,
    "start": "2027-01-30T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -621,6 +649,7 @@
   {
    "id": 4739206,
    "start": "2027-02-06T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Kiryat Shmona",
    "homeHe": "עירוני קרית שמונה",
    "homeId": 563,
@@ -643,6 +672,7 @@
   {
    "id": 4739200,
    "start": "2027-02-13T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -665,6 +695,7 @@
   {
    "id": 4739193,
    "start": "2027-02-20T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Hapoel Jerusalem",
    "homeHe": "הפועל ירושלים",
    "homeId": 614,
@@ -687,6 +718,7 @@
   {
    "id": 4739185,
    "start": "2027-02-27T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
@@ -709,6 +741,7 @@
   {
    "id": 4739180,
    "start": "2027-03-06T17:00:00+00:00",
+   "timeTbd": true,
    "home": "Hapoel Beer Sheva",
    "homeHe": "הפועל באר שבע",
    "homeId": 579,
