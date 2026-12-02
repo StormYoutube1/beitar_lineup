@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>לוח המשחקים - בית״ר ירושלים</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,6 +64,11 @@
 <div id="err">לא הצלחתי לטעון את לוח המשחקים. נסו שוב מאוחר יותר.</div>
 <footer id="updated"></footer>
 <script>
+var TG = (window.Telegram && Telegram.WebApp) ? Telegram.WebApp : null;
+if (TG) {
+  try { TG.ready(); } catch (e) {}
+  try { TG.expand(); } catch (e) {}
+}
 var DATA = null;
 var FILTER = 'all';
 var DAY = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -179,6 +185,8 @@ function scrollToUpcoming() {
   if (!el) return;
   var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
   window.scrollTo(0, y);
+  document.documentElement.scrollTop = y;
+  document.body.scrollTop = y;
 }
 function render(scrollToNext) {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
@@ -206,6 +214,15 @@ function render(scrollToNext) {
     });
     if (document.readyState !== 'complete') {
       window.addEventListener('load', scrollToUpcoming, { once: true });
+    }
+    if (TG) {
+      try {
+        var onVp = function(){
+          scrollToUpcoming();
+          try { TG.offEvent('viewportChanged', onVp); } catch (e) {}
+        };
+        TG.onEvent('viewportChanged', onVp);
+      } catch (e) {}
     }
   }
 }
