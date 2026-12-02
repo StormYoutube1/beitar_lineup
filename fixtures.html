@@ -69,6 +69,10 @@ if (TG) {
   try { TG.ready(); } catch (e) {}
   try { TG.expand(); } catch (e) {}
 }
+var userTouched = false;
+function markTouch(){ userTouched = true; }
+window.addEventListener('touchstart', markTouch, { passive: true });
+window.addEventListener('wheel', markTouch, { passive: true });
 var DATA = null;
 var FILTER = 'all';
 var DAY = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -188,6 +192,10 @@ function scrollToUpcoming() {
   document.documentElement.scrollTop = y;
   document.body.scrollTop = y;
 }
+function reassertScroll() {
+  if (userTouched) return;
+  scrollToUpcoming();
+}
 function render(scrollToNext) {
   var up = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
   var past = DATA.games.filter(function(g){ return g.finished && (FILTER==='all' || g.compHe===FILTER); });
@@ -210,15 +218,15 @@ function render(scrollToNext) {
   if (scrollToNext && nx) {
     requestAnimationFrame(function(){
       scrollToUpcoming();
-      setTimeout(scrollToUpcoming, 300);
+      setTimeout(reassertScroll, 300);
     });
     if (document.readyState !== 'complete') {
-      window.addEventListener('load', scrollToUpcoming, { once: true });
+      window.addEventListener('load', reassertScroll, { once: true });
     }
     if (TG) {
       try {
         var onVp = function(){
-          scrollToUpcoming();
+          reassertScroll();
           try { TG.offEvent('viewportChanged', onVp); } catch (e) {}
         };
         TG.onEvent('viewportChanged', onVp);
