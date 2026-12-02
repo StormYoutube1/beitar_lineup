@@ -58,7 +58,7 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height
   position: relative;
   width: 100%;
   flex: 1 1 auto;
-  min-height: 360px;
+  min-height: 400px;
   max-height: 560px;
   height: auto;
   border-radius: 14px;
@@ -367,13 +367,15 @@ function renderFormations() {
 
 function renderPitch() {
   pitchEl.querySelectorAll(".slot").forEach(function (el) { el.remove(); });
+  var H = pitchEl.clientHeight || 560;
+  var margin = 50;
   slotList().forEach(function (slot) {
-    var top = 9 + slot.row * (78 / (slot.rows - 1));
+    var top = margin + slot.row * ((H - margin * 2) / (slot.rows - 1));
     var left = ((slot.col + 0.5) / slot.cols) * 100;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "slot";
-    btn.style.top = top + "%";
+    btn.style.top = top + "px";
     btn.style.left = left + "%";
     var aid = assignments[slot.id];
     var player = aid ? squad.find(function (p) { return p.athleteId === aid; }) : null;
@@ -560,6 +562,11 @@ fetch(AVAIL_URL + "?t=" + Date.now()).then(function (r) { return r.json(); }).th
 renderFormations();
 renderPitch();
 updateBar();
+var resizeTimer = null;
+window.addEventListener("resize", function () {
+  if (resizeTimer) { clearTimeout(resizeTimer); }
+  resizeTimer = setTimeout(function () { renderPitch(); }, 150);
+});
 </script>
 </body>
 </html>
