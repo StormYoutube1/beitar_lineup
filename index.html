@@ -24,9 +24,13 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  padding: 12px 12px 110px;
+  padding: 12px 12px 84px;
   max-width: 520px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
 header { text-align: center; margin-bottom: 12px; position: relative; }
 header h1 { font-size: 24px; color: var(--gold); letter-spacing: 0.5px; }
@@ -53,7 +57,10 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height
 .pitch {
   position: relative;
   width: 100%;
-  height: 560px;
+  flex: 1 1 auto;
+  min-height: 360px;
+  max-height: 560px;
+  height: auto;
   border-radius: 14px;
   overflow: hidden;
   background: repeating-linear-gradient(to bottom, var(--pitch) 0 70px, var(--pitch2) 70px 140px);
