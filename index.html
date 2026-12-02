@@ -540,7 +540,7 @@ fetch(AVAIL_URL + "?t=" + Date.now()).then(function (r) { return r.json(); }).th
       var matchLine = document.getElementById("matchLine");
       if (matchLine) {
         var isHome = d.home !== false;
-        matchLine.textContent = isHome ? ("בית״ר נגד " + d.opponent) : (d.opponent + " נגד בית״ר");
+        matchLine.textContent = isHome ? ("בית״ר ירושלים נגד " + d.opponent) : (d.opponent + " נגד בית״ר ירושלים");
       }
       if (n) {
         statusEl.textContent = "⛔ " + n + " שחקנים לא זמינים למשחק מול " + d.opponent + " (" + parts[2] + "/" + parts[1] + ")";
