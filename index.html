@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>בונה ההרכב | בית״ר ירושלים</title>
+<title>בונה הרכבים | בית״ר ירושלים</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root {
@@ -28,9 +28,11 @@ body {
   max-width: 520px;
   margin: 0 auto;
 }
-header { text-align: center; margin-bottom: 12px; }
+header { text-align: center; margin-bottom: 12px; position: relative; }
 header h1 { font-size: 24px; color: var(--gold); letter-spacing: 0.5px; }
 header p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+header .match { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 4px; }
+header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .formations { display: flex; gap: 6px; margin-bottom: 12px; }
 .formations button {
   flex: 1;
@@ -211,8 +213,10 @@ header p { font-size: 14px; color: var(--muted); margin-top: 2px; }
 </head>
 <body>
 <header>
-  <h1>בונה ההרכב</h1>
-  <p>בית״ר ירושלים &middot; בחרו מערך, לחצו על עמדה ובחרו שחקן</p>
+  <img class="channel-logo" src="data:image/jpeg;base64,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" alt="">
+  <h1>בונה הרכבים</h1>
+  <p class="match" id="matchLine"></p>
+  <p>בחרו מערך, לחצו על עמדה ובחרו שחקן</p>
 </header>
 
 <div class="formations" id="formations"></div>
@@ -533,6 +537,11 @@ fetch(AVAIL_URL + "?t=" + Date.now()).then(function (r) { return r.json(); }).th
     var n = Object.keys(availability).length;
     if (d.opponent && d.date) {
       var parts = d.date.split("-");
+      var matchLine = document.getElementById("matchLine");
+      if (matchLine) {
+        var isHome = d.home !== false;
+        matchLine.textContent = isHome ? ("בית״ר נגד " + d.opponent) : (d.opponent + " נגד בית״ר");
+      }
       if (n) {
         statusEl.textContent = "⛔ " + n + " שחקנים לא זמינים למשחק מול " + d.opponent + " (" + parts[2] + "/" + parts[1] + ")";
       } else {
