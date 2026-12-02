@@ -210,8 +210,8 @@ function render(scrollToNext) {
   } else {
     nb.style.display = 'none';
   }
-  document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
-  document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up, true) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
+  document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות במפעל זה.</div>';
+  document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up, true) : '<div class="empty">אין משחקים קרובים במפעל זה.</div>';
   var creditHTML = '<div class="credit"><span>Beitar News</span><span class="sep">|</span><span dir="rtl">חדשות בית״ר</span><span>🗞️</span></div>';
   if (DATA.generatedAt) {
     document.getElementById('updated').innerHTML = creditHTML + '<div>עודכן: ' + fmtShort(DATA.generatedAt) + '</div>';
