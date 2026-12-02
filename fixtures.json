@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T11:31:03.304351+00:00",
+ "generatedAt": "2026-12-02T21:59:40.833732+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -403,11 +403,11 @@
    "away": "Beitar Jerusalem",
    "awayHe": "בית״ר ירושלים",
    "awayId": 559,
-   "homeScore": null,
-   "awayScore": null,
+   "homeScore": 2,
+   "awayScore": 2,
    "penHome": null,
    "penAway": null,
-   "finished": false,
+   "finished": true,
    "comp": 42,
    "compHe": "ליגת העל",
    "roundLabel": "מחזור 12",
