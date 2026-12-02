@@ -23,6 +23,7 @@
   h2 { font-size: 17px; color: #8a6d00; margin: 18px 0 8px; scroll-margin-top: 70px; }
   .month { font-size: 16px; font-weight: 800; color: #8a6d00; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #ddd; }
   .game { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .game.next { background: #fff8d6; border: 2px solid #c8a000; }
   .game .top { display: flex; justify-content: space-between; font-size: 12px; color: #666; }
   .game .comp { color: #8a6d00; font-weight: 700; }
   .game .mid { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; gap: 6px; }
@@ -133,7 +134,7 @@ function logoHTML(id, qualified) {
   var badge = qualified ? '<span class="adv">✓</span>' : '';
   return '<span class="logo-wrap"><img src="' + logoURL(id) + '" alt="" loading="lazy" onerror="this.parentElement.style.visibility=\'hidden\'">' + badge + '</span>';
 }
-function gameHTML(g) {
+function gameHTML(g, isNext) {
   var mid = g.finished
     ? '<div class="score">' + g.homeScore + ' - ' + g.awayScore + (g.penHome != null ? '<span class="pens">(' + g.penAway + '-' + g.penHome + ' בפנדלים)</span>' : '') + '</div>'
     : '<div class="vs">נגד</div>';
@@ -147,17 +148,19 @@ function gameHTML(g) {
   var compLabel = esc(g.compHe) + (g.roundLabel ? ' · ' + esc(g.roundLabel) : '');
   var homeAdv = g.finished && g.isKnockout && g.qualifiedId === g.homeId;
   var awayAdv = g.finished && g.isKnockout && g.qualifiedId === g.awayId;
-  return '<div class="game"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + compLabel + '</span></div>'
+  return '<div class="game' + (isNext ? ' next' : '') + '"><div class="top"><span>' + fmtDate(g.start, g.finished) + '</span><span class="comp">' + compLabel + '</span></div>'
     + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span>' + logoHTML(g.homeId, homeAdv) + '</div>' + mid + '<div class="team away">' + logoHTML(g.awayId, awayAdv) + '<span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
 }
-function groupedHTML(list) {
+function groupedHTML(list, highlightFirst) {
   var html = '';
   var cur = null;
+  var first = true;
   list.forEach(function(g){
     var k = monthKey(g.start);
     if (k !== cur) { cur = k; html += '<div class="month">' + monthLabel(g.start) + '</div>'; }
-    html += gameHTML(g);
+    html += gameHTML(g, highlightFirst && first);
+    first = false;
   });
   return html;
 }
@@ -208,7 +211,7 @@ function render(scrollToNext) {
     nb.style.display = 'none';
   }
   document.getElementById('past').innerHTML = past.length ? groupedHTML(past) : '<div class="empty">אין תוצאות בקטגוריה זו.</div>';
-  document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
+  document.getElementById('upcoming').innerHTML = up.length ? groupedHTML(up, true) : '<div class="empty">אין משחקים קרובים בקטגוריה זו.</div>';
   var creditHTML = '<div class="credit"><span>Beitar News</span><span class="sep">|</span><span dir="rtl">חדשות בית״ר</span><span>🗞️</span></div>';
   if (DATA.generatedAt) {
     document.getElementById('updated').innerHTML = creditHTML + '<div>עודכן: ' + fmtShort(DATA.generatedAt) + '</div>';
