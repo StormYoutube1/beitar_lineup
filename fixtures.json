@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T21:59:40.833732+00:00",
+ "generatedAt": "2026-12-06T21:59:29.694925+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -426,11 +426,11 @@
    "away": "Hapoel Beer Sheva",
    "awayHe": "הפועל באר שבע",
    "awayId": 579,
-   "homeScore": null,
-   "awayScore": null,
+   "homeScore": 0,
+   "awayScore": 2,
    "penHome": null,
    "penAway": null,
-   "finished": false,
+   "finished": true,
    "comp": 42,
    "compHe": "ליגת העל",
    "roundLabel": "מחזור 13",
