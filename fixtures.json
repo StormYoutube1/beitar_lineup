@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T21:59:29.694925+00:00",
+ "generatedAt": "2026-12-10T21:59:39.667412+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -557,7 +557,7 @@
   {
    "id": 4739232,
    "start": "2027-01-09T17:00:00+00:00",
-   "timeTbd": true,
+   "timeTbd": false,
    "home": "Hapoel Haifa",
    "homeHe": "הפועל חיפה",
    "homeId": 575,
