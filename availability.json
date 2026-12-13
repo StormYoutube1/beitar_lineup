@@ -3,7 +3,7 @@
   "opponent": "הפועל תל אביב",
   "home": true,
   "date": "2026-12-14",
-  "updated": "2026-12-13T23:59:11+02:00",
+  "updated": "2026-12-14T00:00:57+02:00",
   "players": {
     "41869": {
       "reason": "injury",
@@ -14,11 +14,6 @@
       "reason": "injury",
       "note": "פציעה בברך",
       "since": "2026-12-07"
-    },
-    "181259": {
-      "reason": "injury",
-      "note": "פציעה",
-      "since": "2026-12-13"
     },
     "62154": {
       "reason": "injury",
