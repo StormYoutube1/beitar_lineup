@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T21:59:39.667412+00:00",
+ "generatedAt": "2026-12-14T21:59:32.686026+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -434,29 +434,6 @@
    "comp": 42,
    "compHe": "ליגת העל",
    "roundLabel": "מחזור 13",
-   "isKnockout": false,
-   "qualifiedId": null,
-   "stadiumHe": "אצטדיון טדי",
-   "isHome": true
-  },
-  {
-   "id": 4739260,
-   "start": "2026-12-14T18:30:00+00:00",
-   "timeTbd": false,
-   "home": "Beitar Jerusalem",
-   "homeHe": "בית״ר ירושלים",
-   "homeId": 559,
-   "away": "Hapoel Tel Aviv",
-   "awayHe": "הפועל תל אביב",
-   "awayId": 567,
-   "homeScore": null,
-   "awayScore": null,
-   "penHome": null,
-   "penAway": null,
-   "finished": false,
-   "comp": 42,
-   "compHe": "ליגת העל",
-   "roundLabel": "מחזור 14",
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
