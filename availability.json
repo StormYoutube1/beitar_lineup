@@ -1,8 +1,24 @@
 {
-  "gameId": 4739258,
-  "opponent": "מכבי נתניה",
-  "home": false,
   "date": "2026-12-19",
-  "updated": "2026-12-14T23:59:17+02:00",
-  "players": {}
+  "gameId": 4739258,
+  "home": false,
+  "opponent": "מכבי נתניה",
+  "players": {
+    "41869": {
+      "note": "נקע בקרסול",
+      "reason": "injury",
+      "since": "2026-12-15"
+    },
+    "57353": {
+      "note": "פציעה בברך",
+      "reason": "injury",
+      "since": "2026-12-15"
+    },
+    "62154": {
+      "note": "קרע במיניסקוס",
+      "reason": "injury",
+      "since": "2026-12-15"
+    }
+  },
+  "updated": "2026-12-15T00:00:48+02:00"
 }
