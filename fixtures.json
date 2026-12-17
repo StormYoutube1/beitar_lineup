@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T05:08:39.275955+00:00",
+ "generatedAt": "2026-12-17T21:59:42.788932+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -580,7 +580,7 @@
   {
    "id": 4739230,
    "start": "2027-01-16T17:00:00+00:00",
-   "timeTbd": true,
+   "timeTbd": false,
    "home": "Beitar Jerusalem",
    "homeHe": "בית״ר ירושלים",
    "homeId": 559,
