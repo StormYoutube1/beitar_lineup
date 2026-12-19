@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T21:59:42.788932+00:00",
+ "generatedAt": "2026-12-19T21:59:44.702532+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -472,11 +472,11 @@
    "away": "Beitar Jerusalem",
    "awayHe": "בית״ר ירושלים",
    "awayId": 559,
-   "homeScore": null,
-   "awayScore": null,
+   "homeScore": 3,
+   "awayScore": 1,
    "penHome": null,
    "penAway": null,
-   "finished": false,
+   "finished": true,
    "comp": 42,
    "compHe": "ליגת העל",
    "roundLabel": "מחזור 15",
