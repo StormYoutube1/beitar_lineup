@@ -22,7 +22,6 @@
 html, body { height: 100%; }
 body {
   background: var(--bg);
-  background-image: radial-gradient(circle at 50% -10%, #3a2f10 0, var(--bg) 55%);
   color: var(--text);
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   padding: 12px 12px 84px;
@@ -34,17 +33,16 @@ body {
   height: 100dvh;
 }
 header { text-align: center; margin-bottom: 12px; position: relative; }
-header h1 { font-size: 27px; color: var(--gold); letter-spacing: 0.5px; }
+header h1 { font-size: 24px; color: var(--gold); letter-spacing: 0.5px; }
 header p { font-size: 14px; color: var(--muted); margin-top: 2px; }
 header .match { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 4px; }
-header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .formations { display: flex; gap: 6px; margin-bottom: 12px; }
-.formations { direction: ltr; }
 .formations button {
   flex: 1;
   padding: 9px 0;
-  border: 1px solid #3a3a40;
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   font-size: 15px;
@@ -52,10 +50,9 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
   cursor: pointer;
 }
 .formations button.active {
-  background: linear-gradient(180deg, #ffd95e, #e8ae1e);
-  border-color: #ffd95e;
+  background: var(--gold);
+  border-color: var(--gold);
   color: #111;
-  box-shadow: 0 4px 14px rgba(242,193,78,0.35);
 }
 .pitch {
   position: relative;
@@ -64,11 +61,10 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
   min-height: 400px;
   max-height: 560px;
   height: auto;
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
-  background: repeating-linear-gradient(to bottom, #1d7a33 0 56px, #186b2c 56px 112px);
-  border: 2px solid rgba(255,255,255,0.35);
-  box-shadow: 0 14px 34px rgba(0,0,0,0.55), inset 0 0 60px rgba(0,0,0,0.35);
+  background: repeating-linear-gradient(to bottom, var(--pitch) 0 70px, var(--pitch2) 70px 140px);
+  border: 2px solid rgba(255,255,255,0.25);
 }
 .pitch .half-line {
   position: absolute; left: 0; right: 0; top: 50%;
@@ -89,16 +85,10 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
 }
 .pitch .box-top { top: 0; border-top: none; }
 .pitch .box-bottom { bottom: 0; border-bottom: none; }
-.pitch::before { content: ""; position: absolute; inset: 10px; border: 2px solid rgba(255,255,255,0.55); border-radius: 12px; pointer-events: none; }
-.pitch .spot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%,-50%); background: #fff; border-radius: 50%; }
-.pitch .small-top, .pitch .small-bottom { position: absolute; left: 50%; width: 28%; height: 32px; transform: translateX(-50%); border: 2px solid rgba(255,255,255,0.55); }
-.pitch .small-top { top: 10px; border-top: none; }
-.pitch .small-bottom { bottom: 10px; border-bottom: none; }
 .slot {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 78px;
-  z-index: 2;
+  width: 76px;
   background: none;
   border: none;
   cursor: pointer;
@@ -109,29 +99,27 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
   padding: 0;
 }
 .slot .avatar {
-  position: relative;
-  width: 56px; height: 56px;
+  width: 52px; height: 52px;
   border-radius: 50%;
-  padding: 2px;
-  background: linear-gradient(145deg, #ffe27a, #b8860b);
-  box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+  border: 2px solid var(--gold);
+  background: rgba(0,0,0,0.55);
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 700; color: var(--gold);
+  overflow: hidden;
 }
-.slot .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #222; }
-.slot .avatar.empty { background: rgba(0,0,0,0.45); border: 2px dashed rgba(255,255,255,0.6); color: #fff; font-size: 20px; box-shadow: none; }
-.slot .slot-num {
-  position: absolute; bottom: -3px; left: -3px;
-  min-width: 21px; height: 21px; line-height: 21px; padding: 0 3px;
-  background: #111; color: var(--gold);
-  border: 1.5px solid var(--gold); border-radius: 999px;
-  font-size: 11.5px; font-weight: 800; text-align: center;
-}
+.slot .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot .avatar.empty { border-style: dashed; border-color: rgba(255,255,255,0.6); color: #fff; font-size: 20px; }
 .slot .slot-name {
-  font-size: 12px; font-weight: 800; color: #fff;
-  background: rgba(0,0,0,0.72);
-  padding: 1.5px 8px; border-radius: 999px;
-  max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 11px; font-weight: 700; color: #fff;
+  background: rgba(0,0,0,0.65);
+  padding: 1px 6px; border-radius: 8px;
+  max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.slot .slot-num {
+  font-size: 11px; font-weight: 700; color: #111;
+  background: var(--gold);
+  width: 20px; height: 20px; line-height: 20px;
+  border-radius: 50%; text-align: center;
 }
 .slot .slot-label { font-size: 11px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 8px; }
 .bar {
@@ -142,7 +130,7 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
   display: flex; gap: 8px; align-items: center;
   max-width: 520px; margin: 0 auto;
 }
-.bar .count { font-size: 14px; font-weight: 800; color: var(--gold); min-width: 44px; text-align: center; }
+.bar .count { font-size: 14px; font-weight: 700; color: var(--muted); min-width: 44px; text-align: center; }
 .bar button {
   flex: 1;
   padding: 12px 0;
@@ -151,7 +139,7 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
   cursor: pointer;
 }
 #resetBtn { background: var(--surface2); color: var(--text); flex: 0.6; }
-#shareBtn { background: linear-gradient(180deg, #ffd95e, #e8ae1e); color: #111; }
+#shareBtn { background: var(--gold); color: #111; }
 #shareBtn:disabled { background: #55555c; color: #999; cursor: not-allowed; }
 .sheet-backdrop {
   position: fixed; inset: 0;
@@ -241,11 +229,8 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 48px; height
 
 <div class="pitch" id="pitch">
   <div class="box-top"></div>
-  <div class="small-top"></div>
   <div class="half-line"></div>
   <div class="circle"></div>
-  <div class="spot"></div>
-  <div class="small-bottom"></div>
   <div class="box-bottom"></div>
 </div>
 
@@ -403,14 +388,14 @@ function renderPitch() {
     }
     btn.appendChild(avatar);
     if (player) {
-      var num = document.createElement("span");
-      num.className = "slot-num";
-      num.textContent = player.number;
-      avatar.appendChild(num);
       var nm = document.createElement("span");
       nm.className = "slot-name";
       nm.textContent = player.shortName;
       btn.appendChild(nm);
+      var num = document.createElement("span");
+      num.className = "slot-num";
+      num.textContent = player.number;
+      btn.appendChild(num);
     } else {
       var lb = document.createElement("span");
       lb.className = "slot-label";
