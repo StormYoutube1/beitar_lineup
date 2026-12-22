@@ -126,6 +126,7 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height
   border-radius: 50%; text-align: center;
 }
 .slot .slot-label { font-size: 11px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 8px; }
+.slot .slot-doubtful { font-size: 10px; font-weight: 800; color: #1a1200; background: #ffb020; padding: 1px 7px; border-radius: 8px; white-space: nowrap; }
 .bar {
   position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--surface);
@@ -206,6 +207,7 @@ header .channel-logo { position: absolute; top: 0; right: 0; width: 44px; height
 .player-row:disabled img, .player-row:disabled .p-name, .player-row:disabled .p-num, .player-row:disabled .p-used { opacity: 0.35; }
 .player-row .p-used { font-size: 12px; color: var(--muted); }
 .player-row .p-out { font-size: 12px; color: #ff9d9d; white-space: nowrap; opacity: 0.7; }
+.player-row .p-doubtful { font-size: 12px; font-weight: 800; color: #1a1200; background: #ffb020; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
 .fallback { display: none; margin-top: 14px; }
 .fallback.open { display: block; }
 .fallback textarea {
@@ -400,6 +402,13 @@ function renderPitch() {
       num.className = "slot-num";
       num.textContent = player.number;
       btn.appendChild(num);
+      var av = availability[player.athleteId];
+      if (av && av.status === "doubtful") {
+        var db = document.createElement("span");
+        db.className = "slot-doubtful";
+        db.textContent = "בספק";
+        btn.appendChild(db);
+      }
     } else {
       var lb = document.createElement("span");
       lb.className = "slot-label";
@@ -449,7 +458,12 @@ function openPicker(slot) {
         row.appendChild(us);
       }
       var out = availability[p.athleteId];
-      if (out) {
+      if (out && out.status === "doubtful") {
+        var db2 = document.createElement("span");
+        db2.className = "p-doubtful";
+        db2.textContent = "בספק" + (out.note ? " · " + out.note : "");
+        row.appendChild(db2);
+      } else if (out) {
         row.disabled = true;
         var mk = (out.reason === "red" || out.reason === "suspended") ? "🚩" : out.reason === "personal" ? "👤" : "✚";
         var ob = document.createElement("span");
