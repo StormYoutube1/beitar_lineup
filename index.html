@@ -406,7 +406,7 @@ function renderPitch() {
       if (av && av.status === "doubtful") {
         var db = document.createElement("span");
         db.className = "slot-doubtful";
-        db.textContent = "בספק";
+        db.textContent = "בספק למשחק";
         btn.appendChild(db);
       }
     } else {
@@ -461,7 +461,7 @@ function openPicker(slot) {
       if (out && out.status === "doubtful") {
         var db2 = document.createElement("span");
         db2.className = "p-doubtful";
-        db2.textContent = "בספק" + (out.note ? " · " + out.note : "");
+        db2.textContent = "בספק למשחק";
         row.appendChild(db2);
       } else if (out) {
         row.disabled = true;
