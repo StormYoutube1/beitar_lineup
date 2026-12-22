@@ -4,22 +4,37 @@
   "opponentId": 569,
   "home": true,
   "date": "2026-12-26",
-  "updated": "2026-12-21T00:00:00+02:00",
+  "updated": "2026-12-22T08:14:00+02:00",
   "players": {
     "41869": {
+      "status": "out",
       "reason": "injury",
       "note": "נקע בקרסול",
       "since": "2026-12-20"
     },
     "62154": {
+      "status": "out",
       "reason": "injury",
       "note": "קרע במיניסקוס",
       "since": "2026-12-20"
     },
     "62543": {
+      "status": "out",
       "reason": "suspended",
       "note": "צבירת 5 כרטיסים צהובים",
       "since": "2026-12-21"
+    },
+    "181259": {
+      "status": "doubtful",
+      "reason": "injury",
+      "note": "חבלה בברך, עשוי להחמיץ את אשדוד",
+      "since": "2026-12-22"
+    },
+    "57353": {
+      "status": "doubtful",
+      "reason": "injury",
+      "note": "חוזר לאימונים, בספק לאשדוד",
+      "since": "2026-12-22"
     }
   }
 }
