@@ -4,7 +4,7 @@
   "opponentId": 569,
   "home": true,
   "date": "2026-12-26",
-  "updated": "2026-12-22T13:57:16+02:00",
+  "updated": "2026-12-22T13:58:59+02:00",
   "players": {
     "41869": {
       "status": "out",
@@ -23,12 +23,6 @@
       "reason": "injury",
       "note": "קרע במיניסקוס",
       "since": "2026-12-20"
-    },
-    "40644": {
-      "status": "doubtful",
-      "reason": "injury",
-      "note": "פציעה בברך",
-      "since": "2026-12-22"
     },
     "62543": {
       "status": "out",
