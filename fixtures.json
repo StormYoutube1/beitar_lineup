@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T11:55:31.166041+00:00",
+ "generatedAt": "2026-12-24T21:59:42.706588+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -603,7 +603,7 @@
   {
    "id": 4739219,
    "start": "2027-01-23T17:00:00+00:00",
-   "timeTbd": true,
+   "timeTbd": false,
    "home": "Maccabi Tel Aviv",
    "homeHe": "מכבי תל אביב",
    "homeId": 566,
