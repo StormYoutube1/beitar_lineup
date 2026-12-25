@@ -4,7 +4,7 @@
   "opponentId": 569,
   "home": true,
   "date": "2026-12-26",
-  "updated": "2026-12-25T13:57:08+02:00",
+  "updated": "2026-12-25T13:58:28+02:00",
   "players": {
     "62543": {
       "status": "out",
@@ -32,8 +32,8 @@
     },
     "48565": {
       "status": "out",
-      "reason": "personal",
-      "note": "פציעה",
+      "reason": "registration",
+      "note": "טרם נרשם בהתאחדות",
       "since": "2026-12-25"
     }
   }
