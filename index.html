@@ -465,7 +465,7 @@ function openPicker(slot) {
         row.appendChild(db2);
       } else if (out) {
         row.disabled = true;
-        var mk = (out.reason === "red" || out.reason === "suspended") ? "🚩" : out.reason === "personal" ? "👤" : "✚";
+        var mk = (out.reason === "red" || out.reason === "suspended") ? "🚩" : out.reason === "personal" ? "👤" : out.reason === "registration" ? "📋" : "✚";
         var ob = document.createElement("span");
         ob.className = "p-out";
         ob.textContent = mk + " " + (out.note || "");
