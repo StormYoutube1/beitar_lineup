@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T21:59:42.706588+00:00",
+ "generatedAt": "2026-12-26T21:59:43.754697+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -495,16 +495,16 @@
    "away": "SC Ashdod",
    "awayHe": "מ.ס. אשדוד",
    "awayId": 569,
-   "homeScore": null,
-   "awayScore": null,
+   "homeScore": 3,
+   "awayScore": 0,
    "penHome": null,
    "penAway": null,
-   "finished": false,
+   "finished": true,
    "comp": 49,
    "compHe": "גביע המדינה",
    "roundLabel": "סיבוב 32",
    "isKnockout": true,
-   "qualifiedId": null,
+   "qualifiedId": 559,
    "stadiumHe": "אצטדיון טדי",
    "isHome": true
   },
