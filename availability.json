@@ -4,7 +4,7 @@
   "opponentId": 561,
   "home": true,
   "date": "2026-12-29",
-  "updated": "2026-12-26T23:59:36+02:00",
+  "updated": "2026-12-27T00:01:56+02:00",
   "players": {
     "41869": {
       "status": "out",
@@ -23,6 +23,12 @@
       "reason": "injury",
       "note": "פציעה בברך",
       "since": "2026-12-20"
+    },
+    "64932": {
+      "status": "out",
+      "reason": "suspended",
+      "note": "צבירת 5 כרטיסים צהובים",
+      "since": "2026-12-26"
     }
   }
 }
