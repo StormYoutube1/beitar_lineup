@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:59:43.754697+00:00",
+ "generatedAt": "2026-12-27T11:56:42.780640+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -575,6 +575,29 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון סמי עופר",
+   "isHome": false
+  },
+  {
+   "id": 4932751,
+   "start": "2027-01-13T17:00:00+00:00",
+   "timeTbd": false,
+   "home": "Hapoel Rishon Lezion",
+   "homeHe": "Hapoel Rishon Lezion",
+   "homeId": 578,
+   "away": "Beitar Jerusalem",
+   "awayHe": "בית״ר ירושלים",
+   "awayId": 559,
+   "homeScore": null,
+   "awayScore": null,
+   "penHome": null,
+   "penAway": null,
+   "finished": false,
+   "comp": 49,
+   "compHe": "גביע המדינה",
+   "roundLabel": "שמינית גמר",
+   "isKnockout": true,
+   "qualifiedId": null,
+   "stadiumHe": "",
    "isHome": false
   },
   {
