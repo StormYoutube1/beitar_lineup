@@ -46,12 +46,17 @@ header .status{display:inline-block;margin-top:10px;background:#241d05;color:#f2
 .hi{color:#7ee787}.midc{color:#f2d06b}.low{color:#ff9d5c}
 .bar i.hi{background:#3fb950}.bar i.midc{background:#d4af37}.bar i.low{background:#cd7f32}
 .note{color:#aaa;font-size:14px;text-align:center;margin-top:16px}
+.scale{display:flex;justify-content:space-between;background:#15151f;border:1px solid #2a2a3a;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:16px;font-weight:bold}
+.scale .worst{color:#ff9d5c}.scale .best{color:#7ee787}
+.waiting{text-align:center;padding:48px 20px}
+.waiting h2{font-size:24px;color:#d4af37;margin-bottom:14px}
+.waiting p{color:#ddd;font-size:17px;line-height:1.6}
 </style>
 </head>
 <body>
 <div id="vote">
 <header><h1>ציוני <span>שחקנים</span></h1><p>בית״ר ירושלים מול בני סכנין</p><span class="status">ההצבעה פתוחה</span></header>
-<div class="wrap" id="list"></div>
+<div class="wrap"><div class="scale" id="scale"><span class="worst">1 = הכי גרוע</span><span class="best">10 = הכי טוב</span></div><div id="list"></div></div>
 </div>
 <div id="results">
 <header><h1>תוצאות <span>הדירוג</span></h1><p>בית״ר ירושלים מול בני סכנין</p><span class="status">ההצבעה נסגרה</span></header>
@@ -64,12 +69,14 @@ try{
  const q=new URLSearchParams(location.search).get('d');
  if(q) DATA=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));
 }catch(e){}
-const PLAYERS=DATA.players&&DATA.players.length?DATA.players:[
-{n:"יהונתן עוזר",num:22,pos:"שוער",id:217318},
-{n:"עומר אצילי",num:77,pos:"התקפה",id:5260},
-{n:"עדי יונה",num:10,pos:"קישור",id:116366}
-];
+const PLAYERS=DATA.players&&DATA.players.length?DATA.players:[];
 document.querySelectorAll('header p').forEach(el=>{if(DATA.opp)el.textContent='בית"ר ירושלים מול '+DATA.opp;});
+if(!PLAYERS.length){
+ document.querySelector('#vote .status').textContent='ההצבעה עדיין לא נפתחה';
+ document.getElementById('scale').style.display='none';
+ document.getElementById('sendbar').style.display='none';
+ document.getElementById('list').innerHTML='<div class="waiting"><h2>ההצבעה תיפתח במחצית</h2><p>כשההצבעה תיפתח יופיעו כאן כל השחקנים ששיחקו במשחק, ואפשר יהיה לתת לכל אחד ציון מ 1 עד 10.</p><p style="margin-top:14px"><span style="color:#ff9d5c;font-weight:bold">1 = הכי גרוע</span> &nbsp; <span style="color:#7ee787;font-weight:bold">10 = הכי טוב</span></p></div>';
+}
 const votes={};
 const list=document.getElementById('list');
 function avatar(p){
