@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ציוני שחקנים | בית״ר ירושלים</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b10;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:0 0 110px}
+header{background:linear-gradient(180deg,#1a1608,#0b0b10);padding:22px 16px 16px;border-bottom:2px solid #d4af37;text-align:center}
+header h1{font-size:30px;font-weight:900;letter-spacing:.5px}
+header h1 span{color:#d4af37}
+header p{color:#ddd;font-size:16px;margin-top:6px}
+header .status{display:inline-block;margin-top:10px;background:#241d05;color:#f2d06b;border:1px solid #d4af37;border-radius:20px;padding:4px 14px;font-size:14px}
+.wrap{padding:14px}
+.player{background:#15151f;border:1px solid #2a2a3a;border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px}
+.avatar{position:relative;width:52px;height:52px;flex:0 0 52px}
+.avatar img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#222;border:2px solid #d4af37;display:block}
+.avatar .num{position:absolute;bottom:-2px;inset-inline-end:-2px;background:#000;color:#f2d06b;border:2px solid #d4af37;border-radius:50%;width:24px;height:24px;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.name{font-size:20px;font-weight:bold}
+.meta{color:#aaa;font-size:13px;margin-top:2px}
+.score{margin-inline-start:auto;font-size:26px;font-weight:900;color:#d4af37;min-width:44px;text-align:center}
+.scores{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.scores button{background:#222233;color:#fff;border:1px solid #3a3a55;border-radius:10px;padding:10px 0;font-size:16px;cursor:pointer}
+.scores button.sel{background:#d4af37;color:#000;font-weight:bold;border-color:#d4af37}
+.skip{margin-top:10px;background:none;border:none;color:#999;font-size:14px;cursor:pointer;text-decoration:underline}
+.player.skipped{opacity:.45}
+#sendbar{position:fixed;bottom:0;right:0;left:0;background:#0b0b10;border-top:1px solid #2a2a3a;padding:14px}
+#send{width:100%;background:#d4af37;color:#000;border:none;border-radius:14px;padding:16px;font-size:19px;font-weight:bold;cursor:pointer}
+#send:disabled{background:#444;color:#999}
+#results{display:none}
+.rank{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #262633}
+.place{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;background:#1e1e2a;color:#d4af37}
+.place.p1{background:#d4af37;color:#000}
+.place.p2{background:#c0c0c8;color:#000}
+.place.p3{background:#cd7f32;color:#000}
+.rank .mid{flex:1;min-width:0}
+.rank .top{display:flex;flex-direction:column;gap:1px}
+.rank .name{font-size:19px}
+.rank .count{color:#999;font-size:14px;white-space:nowrap}
+.bar{height:10px;background:#23232f;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.avg{font-size:28px;font-weight:900;min-width:56px;text-align:center}
+.hi{color:#7ee787}.midc{color:#f2d06b}.low{color:#ff9d5c}
+.bar i.hi{background:#3fb950}.bar i.midc{background:#d4af37}.bar i.low{background:#cd7f32}
+.note{color:#aaa;font-size:14px;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="vote">
+<header><h1>ציוני <span>שחקנים</span></h1><p>בית״ר ירושלים מול בני סכנין</p><span class="status">ההצבעה פתוחה</span></header>
+<div class="wrap" id="list"></div>
+</div>
+<div id="results">
+<header><h1>תוצאות <span>הדירוג</span></h1><p>בית״ר ירושלים מול בני סכנין</p><span class="status">ההצבעה נסגרה</span></header>
+<div class="wrap"><div id="ranklist"></div><p class="note">התוצאות פורסמו בערוץ חדשות בית״ר</p></div>
+</div>
+<div id="sendbar"><button id="send" disabled>שלחו ציונים</button></div>
+<script>
+let DATA={game:0,opp:"",players:[]};
+try{
+ const q=new URLSearchParams(location.search).get('d');
+ if(q) DATA=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));
+}catch(e){}
+const PLAYERS=DATA.players&&DATA.players.length?DATA.players:[
+{n:"יהונתן עוזר",num:22,pos:"שוער",id:217318},
+{n:"עומר אצילי",num:77,pos:"התקפה",id:5260},
+{n:"עדי יונה",num:10,pos:"קישור",id:116366}
+];
+document.querySelectorAll('header p').forEach(el=>{if(DATA.opp)el.textContent='בית"ר ירושלים מול '+DATA.opp;});
+const votes={};
+const list=document.getElementById('list');
+function avatar(p){
+ const img=p.id?`<img src="https://imagecache.365scores.com/image/upload/f_png,w_200,h_200,c_limit,q_auto:eco,dpr_2/v1/Athletes/${p.id}" alt="" onerror="this.style.visibility='hidden'">`:'<img alt="" style="visibility:hidden">';
+ return `<div class="avatar">${img}<span class="num">${p.num}</span></div>`;
+}
+PLAYERS.forEach((p,i)=>{
+ const d=document.createElement('div');d.className='player';d.id='p'+i;
+ d.innerHTML=`<div class="row">${avatar(p)}<div><div class="name">${p.n}</div><div class="meta">${p.pos}</div></div><div class="score" id="s${i}">-</div></div>
+ <div class="scores">${Array.from({length:10},(_,k)=>`<button data-i="${i}" data-v="${k+1}">${k+1}</button>`).join('')}</div>
+ <button class="skip" data-skip="${i}">דלגו על שחקן זה</button>`;
+ list.appendChild(d);
+});
+function refresh(){
+ const done=Object.keys(votes).length,btn=document.getElementById('send');
+ btn.disabled=done===0;
+ btn.textContent=done?`שלחו ציונים (${done} שחקנים)`:'שלחו ציונים';
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.skip!==undefined&&b.dataset.skip!==''){
+  const i=b.dataset.skip;delete votes[PLAYERS[i].id];
+  document.getElementById('p'+i).classList.add('skipped');
+  document.getElementById('s'+i).textContent='-';
+  document.querySelectorAll(`button[data-i="${i}"]`).forEach(x=>x.classList.remove('sel'));
+  refresh();return;
+ }
+ const i=b.dataset.i,v=+b.dataset.v;votes[PLAYERS[i].id]=v;
+ document.getElementById('p'+i).classList.remove('skipped');
+ document.getElementById('s'+i).textContent=v;
+ document.querySelectorAll(`button[data-i="${i}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.v===v));
+ refresh();
+});
+function cls(a){return a>=7?'hi':a>=6?'midc':'low';}
+document.getElementById('send').onclick=()=>{
+ document.getElementById('vote').style.display='none';
+ document.getElementById('sendbar').style.display='none';
+ document.getElementById('results').style.display='block';
+ document.querySelector('#results header h1').innerHTML='הציונים <span>נקלטו</span>';
+ document.querySelector('#results .status').textContent='אפשר לעדכן עד סגירת ההצבעה';
+ document.getElementById('ranklist').innerHTML='<p class="note">תודה. התוצאות יפורסמו בערוץ חדשות בית"ר אחרי סגירת ההצבעה, 5 דקות אחרי סיום המשחק.</p>';
+ window.scrollTo(0,0);
+ if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData){
+  Telegram.WebApp.sendData(JSON.stringify({type:'ratings',game:DATA.game,votes}));
+ }
+};
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+</script>
+</body>
+</html>
