@@ -1,34 +1,28 @@
 {
- "gameId": 4739246,
- "opponent": "בני סכנין",
- "opponentId": 561,
- "home": true,
- "date": "2026-12-29",
- "updated": "2026-12-28T23:59:48+02:00",
- "players": {
-  "64932": {
-   "status": "out",
-   "reason": "suspended",
-   "note": "צבירת 5 כרטיסים צהובים",
-   "since": "2026-12-26"
-  },
-  "41869": {
-   "status": "out",
-   "reason": "injury",
-   "note": "פציעה בקרסול",
-   "since": "2026-12-20"
-  },
-  "57353": {
-   "status": "out",
-   "reason": "injury",
-   "note": "פציעה בברך",
-   "since": "2026-12-28"
-  },
-  "62154": {
-   "status": "out",
-   "reason": "injury",
-   "note": "פציעה בברך",
-   "since": "2026-12-20"
+  "gameId": 4739245,
+  "opponent": "מכבי פתח תקוה",
+  "opponentId": 564,
+  "home": false,
+  "date": "2027-01-02",
+  "updated": "2026-12-29T23:59:09+02:00",
+  "players": {
+    "41869": {
+      "status": "out",
+      "reason": "injury",
+      "note": "פציעה בקרסול",
+      "since": "2026-12-20"
+    },
+    "57353": {
+      "status": "doubtful",
+      "reason": "injury",
+      "note": "פציעה בברך",
+      "since": "2026-12-29"
+    },
+    "62154": {
+      "status": "out",
+      "reason": "injury",
+      "note": "פציעה בברך",
+      "since": "2026-12-20"
+    }
   }
- }
 }
