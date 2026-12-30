@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אוהדי בית״ר</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;padding:16px 14px 90px;max-width:480px;margin:0 auto}
+h1{font-size:22px;text-align:center}
+.sub{text-align:center;color:#c8a000;font-size:13px;margin:4px 0 16px}
+.card{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin-bottom:14px}
+.match{display:flex;align-items:center;justify-content:space-between;text-align:center}
+.team{flex:1}
+.team img{width:64px;height:64px;object-fit:contain}
+.team .n{font-size:14px;font-weight:bold;margin-top:6px}
+.vs{color:#c8a000;font-weight:bold;font-size:18px}
+.when{text-align:center;color:#aaa;font-size:13px;margin-top:10px}
+h2{font-size:16px;margin-bottom:12px;color:#f5d76e}
+.score{display:flex;align-items:center;justify-content:center;gap:14px}
+.score .box{width:64px;height:64px;background:#000;border:2px solid #c8a000;border-radius:14px;font-size:30px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.score .lbl{font-size:12px;color:#aaa;text-align:center;margin-top:6px}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.p{text-align:center;cursor:pointer}
+.p img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#222;border:3px solid transparent}
+.p.sel img{border-color:#c8a000}
+.p .n{font-size:12px;margin-top:4px}
+.p .num{font-size:11px;color:#c8a000}
+.p .tag{font-size:10px;color:#f59e0b}
+.btn{display:block;width:100%;background:#c8a000;color:#000;font-weight:bold;font-size:17px;border:0;border-radius:14px;padding:15px;cursor:pointer}
+.note{text-align:center;color:#888;font-size:12px;margin-top:10px;line-height:1.7}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #222}
+.row:last-child{border-bottom:0}
+.row img,.ava{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#222;flex-shrink:0}
+.ava{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#000;background:#c8a000}
+.row .info{flex:1}
+.row .n{font-weight:bold;font-size:15px}
+.row .d{font-size:12px;color:#999}
+.rank{width:34px;height:34px;border-radius:50%;background:#2a2a2a;color:#f5d76e;font-weight:bold;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rank.top{background:#c8a000;color:#000}
+.pts{text-align:center}
+.pts .v{font-size:20px;font-weight:bold;color:#f5d76e}
+.pts .l{font-size:10px;color:#999}
+.rate{display:flex;gap:5px;margin-top:8px}
+.rate button{flex:1;height:38px;border-radius:9px;border:1px solid #333;background:#000;color:#fff;font-size:14px;cursor:pointer}
+.rate button.sel{background:#c8a000;color:#000;font-weight:bold;border-color:#c8a000}
+.skip{font-size:12px;color:#888;background:none;border:0;cursor:pointer}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#111;border-top:1px solid #2a2a2a;display:flex;max-width:480px;margin:0 auto}
+.tabs button{flex:1;background:none;border:0;color:#999;font-size:15px;padding:16px 0 20px;cursor:pointer;font-weight:bold}
+.tabs button.on{color:#f5d76e;border-top:3px solid #c8a000}
+.screen{display:none}
+.screen.on{display:block}
+</style>
+</head>
+<body>
+<h1>אוהדי בית״ר ירושלים</h1>
+<div class="sub">ניחושים · דירוג שחקנים · מובילים</div>
+
+<div class="screen" id="s-predict">
+  <div class="card">
+    <div class="match">
+      <div class="team"><img src="opp-564.png"><div class="n">מכבי פתח תקוה</div></div>
+      <div class="vs">נגד</div>
+      <div class="team"><img src="beitar.png"><div class="n">בית״ר ירושלים</div></div>
+    </div>
+    <div class="when">שבת 2/1 · 19:30 · הניחוש נסגר בשריקת הפתיחה</div>
+  </div>
+  <div class="card">
+    <h2>מה תהיה התוצאה?</h2>
+    <div class="score">
+      <div><div class="box">1</div><div class="lbl">פתח תקוה</div></div>
+      <div class="vs">:</div>
+      <div><div class="box">2</div><div class="lbl">בית״ר</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>מי יבקיע לבית״ר? אפשר לבחור כמה</h2>
+    <div class="players" id="scorers"></div>
+    <div class="note">פצועים ומורחקים לא מופיעים באפשרויות</div>
+  </div>
+  <button class="btn">שליחת ניחוש</button>
+  <div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>
+</div>
+
+<div class="screen" id="s-rate">
+  <div class="card">
+    <h2>דירוג שחקנים</h2>
+    <div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div>
+  </div>
+  <div class="card" id="raters"></div>
+  <button class="btn">שליחת דירוג</button>
+</div>
+
+<div class="screen" id="s-leaders">
+<h1>אוהדי בית״ר ירושלים</h1>
+<div class="sub">ניחושים · דירוג שחקנים · מובילים</div>
+<div class="screen" id="s-predict"></div>
+<div class="screen" id="s-rate"></div>
+<div class="screen" id="s-leaders"></div>
+<div class="tabs">
+  <button data-t="predict">ניחושים</button>
+  <button data-t="rate">דירוג</button>
+  <button data-t="leaders">מובילים</button>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+var DATA={mode:'predict',leaders:[],predict:{open:false,scorers:[]},ratings:{open:false,players:[]}};
+try{
+  var d=new URLSearchParams(location.search).get('d');
+  if(d){var s=d.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
+    DATA=JSON.parse(decodeURIComponent(escape(atob(s))));}
+}catch(e){}
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function send(payload){
+  if(tg&&tg.sendData){tg.sendData(JSON.stringify(payload));}
+  else{alert('השליחה עובדת רק מתוך טלגרם');}
+}
+var P=DATA.predict||{}, R=DATA.ratings||{};
+var score={beitar:2,opp:1};
+function scoreBox(side,label){
+  return '<div><div class="box" onclick="cycle(\''+side+'\')" id="box-'+side+'">'+score[side]+'</div><div class="lbl">'+esc(label)+'</div></div>';
+}
+function cycle(side){score[side]=(score[side]+1)%7;document.getElementById('box-'+side).textContent=score[side];}
+var selScorers={};
+function renderPredict(){
+  var el=document.getElementById('s-predict');
+  if(!P.open){el.innerHTML='<div class="card"><h2>ניחושים</h2><div class="note" style="text-align:right;margin:0">הניחושים סגורים כרגע. הם נפתחים 24 שעות לפני המשחק ונסגרים בשריקת הפתיחה.</div></div>';return;}
+  var oppLogo=P.opp_id?('logos/opp-'+P.opp_id+'.png'):'';
+  var homeTeam=P.home?{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'}:{n:P.opp,img:oppLogo};
+  var awayTeam=P.home?{n:P.opp,img:oppLogo}:{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'};
+  var scorers=(P.scorers||[]).map(function(p){
+    return '<div class="p" data-id="'+p.id+'" onclick="toggleScorer(this)"><img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(p.n)+'</div><div class="num">'+p.num+'</div>'+(p.tag?'<div class="tag">'+esc(p.tag)+'</div>':'')+'</div>';
+  }).join('');
+  el.innerHTML=
+  '<div class="card"><div class="match">'+
+  '<div class="team"><img src="'+homeTeam.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(homeTeam.n)+'</div></div>'+
+  '<div class="vs">נגד</div>'+
+  '<div class="team"><img src="'+awayTeam.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(awayTeam.n)+'</div></div>'+
+  '</div><div class="when">'+esc(P.kickoff||'')+' · הניחוש נסגר בשריקת הפתיחה</div></div>'+
+  '<div class="card"><h2>מה תהיה התוצאה? לחצו על המספר כדי לשנות</h2><div class="score">'+
+  scoreBox('opp',P.opp)+'<div class="vs">:</div>'+scoreBox('beitar','בית״ר')+
+  '</div></div>'+
+  '<div class="card"><h2>מי יבקיע לבית״ר? אפשר לבחור כמה</h2><div class="players">'+scorers+'</div>'+
+  '<div class="note">פצועים ומורחקים לא מופיעים באפשרויות</div></div>'+
+  '<button class="btn" onclick="submitPredict()">שליחת ניחוש</button>'+
+  '<div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>';
+}
+function toggleScorer(el){
+  var id=el.dataset.id;
+  if(selScorers[id]){delete selScorers[id];el.classList.remove('sel');}
+  else{selScorers[id]=1;el.classList.add('sel');}
+}
+function submitPredict(){
+  send({type:'predict',game:P.game,beitar:score.beitar,opp:score.opp,
+        scorers:Object.keys(selScorers).map(Number)});
+}
+var votes={};
+function renderRate(){
+  var el=document.getElementById('s-rate');
+  if(!R.open||!(R.players||[]).length){
+    el.innerHTML='<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">ההצבעה סגורה כרגע. היא נפתחת במחצית ונסגרת 5 דקות אחרי סיום המשחק.<br>1 = הכי גרוע, 10 = הכי טוב.</div></div>';return;}
+  var rows=R.players.map(function(p){
+    var btns='';for(var i=1;i<=10;i++)btns+='<button onclick="pick(this,'+p.id+','+i+')">'+i+'</button>';
+    return '<div class="row" style="display:block"><div style="display:flex;align-items:center;gap:12px">'+
+    '<img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'">'+
+    '<div class="info"><div class="n">'+esc(p.n)+'</div><div class="d">מספר '+p.num+'</div></div>'+
+    '<button class="skip" onclick="skipPlayer(this,'+p.id+')">דלג</button></div>'+
+    '<div class="rate">'+btns+'</div></div>';
+  }).join('');
+  el.innerHTML='<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div></div>'+
+  '<div class="card">'+rows+'</div>'+
+  '<button class="btn" onclick="submitRate()">שליחת דירוג</button>';
+}
+function pick(b,id,val){
+  votes[id]=val;
+  var r=b.parentElement.children;
+  for(var i=0;i<r.length;i++)r[i].classList.remove('sel');
+  b.classList.add('sel');
+}
+function skipPlayer(b,id){
+  delete votes[id];
+  var rate=b.parentElement.parentElement.querySelector('.rate').children;
+  for(var i=0;i<rate.length;i++)rate[i].classList.remove('sel');
+}
+function submitRate(){send({type:'rate',game:R.game,votes:votes});}
+function renderLeaders(){
+  var el=document.getElementById('s-leaders');
+  var leaders=DATA.leaders||[];
+  if(!leaders.length){
+    el.innerHTML='<div class="card"><h2>מובילי הניחושים בעונה</h2><div class="note" style="text-align:right;margin:0">עוד אין נקודות. הנקודות מתעדכנות אחרי כל משחק.</div></div>';return;}
+  var rows=leaders.map(function(f,i){
+    return '<div class="row"><div class="rank'+(i<3?' top':'')+'">'+(i+1)+'</div>'+
+    '<div class="ava">'+esc((f.name||'א').charAt(0))+'</div>'+
+    '<div class="info"><div class="n">'+esc(f.name)+'</div><div class="d">במשחק האחרון: '+(f.last||0)+' נקודות</div></div>'+
+    '<div class="pts"><div class="v">'+f.season+'</div><div class="l">בעונה</div></div></div>';
+  }).join('');
+  el.innerHTML='<div class="card"><h2>מובילי הניחושים בעונה</h2>'+rows+'</div>'+
+  '<div class="note">הנקודות מתעדכנות אחרי כל משחק</div>';
+}
+function show(t){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  document.getElementById('s-'+t).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+renderPredict();renderRate();renderLeaders();
+show(DATA.mode||'predict');
+</script>
+</body>
+</html>
