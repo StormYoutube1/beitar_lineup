@@ -89,7 +89,7 @@ function send(payload){
   else{alert('השליחה עובדת רק מתוך טלגרם');}
 }
 var P=DATA.predict||{}, R=DATA.ratings||{};
-var score={beitar:2,opp:1};
+var score={beitar:0,opp:0};
 if(P.mine){score.beitar=P.mine.beitar;score.opp=P.mine.opp;}
 function scoreBox(side,label){
   return '<div><div class="box" id="box-'+side+'">'+score[side]+'</div><div class="lbl">'+esc(label)+'</div>'+
