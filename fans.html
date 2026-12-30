@@ -9,6 +9,10 @@
 body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;padding:16px 14px 90px;max-width:480px;margin:0 auto}
 h1{font-size:22px;text-align:center}
 .sub{text-align:center;color:#c8a000;font-size:13px;margin:4px 0 16px}
+.top{display:flex;gap:8px;margin-bottom:16px}
+.top button{flex:1;background:#161616;border:1px solid #2a2a2a;color:#999;border-radius:12px;padding:11px 0;font-size:14px;font-weight:bold;cursor:pointer}
+.top button.on{color:#000;background:#c8a000;border-color:#c8a000}
+.banner{background:#1d1807;border:1px solid #c8a000;color:#f5d76e;border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:14px;line-height:1.6;text-align:center}
 .card{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin-bottom:14px}
 .match{display:flex;align-items:center;justify-content:space-between;text-align:center}
 .team{flex:1}
@@ -54,46 +58,11 @@ h2{font-size:16px;margin-bottom:12px;color:#f5d76e}
 </head>
 <body>
 <h1>אוהדי בית״ר ירושלים</h1>
-<div class="sub">ניחושים · דירוג שחקנים · מובילים</div>
-
-<div class="screen" id="s-predict">
-  <div class="card">
-    <div class="match">
-      <div class="team"><img src="opp-564.png"><div class="n">מכבי פתח תקוה</div></div>
-      <div class="vs">נגד</div>
-      <div class="team"><img src="beitar.png"><div class="n">בית״ר ירושלים</div></div>
-    </div>
-    <div class="when">שבת 2/1 · 19:30 · הניחוש נסגר בשריקת הפתיחה</div>
-  </div>
-  <div class="card">
-    <h2>מה תהיה התוצאה?</h2>
-    <div class="score">
-      <div><div class="box">1</div><div class="lbl">פתח תקוה</div></div>
-      <div class="vs">:</div>
-      <div><div class="box">2</div><div class="lbl">בית״ר</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <h2>מי יבקיע לבית״ר? אפשר לבחור כמה</h2>
-    <div class="players" id="scorers"></div>
-    <div class="note">פצועים ומורחקים לא מופיעים באפשרויות</div>
-  </div>
-  <button class="btn">שליחת ניחוש</button>
-  <div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>
+<div class="top">
+  <button data-t="predict">ניחושים</button>
+  <button data-t="rate">דירוג שחקנים</button>
+  <button data-t="leaders">מובילים</button>
 </div>
-
-<div class="screen" id="s-rate">
-  <div class="card">
-    <h2>דירוג שחקנים</h2>
-    <div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div>
-  </div>
-  <div class="card" id="raters"></div>
-  <button class="btn">שליחת דירוג</button>
-</div>
-
-<div class="screen" id="s-leaders">
-<h1>אוהדי בית״ר ירושלים</h1>
-<div class="sub">ניחושים · דירוג שחקנים · מובילים</div>
 <div class="screen" id="s-predict"></div>
 <div class="screen" id="s-rate"></div>
 <div class="screen" id="s-leaders"></div>
@@ -119,11 +88,13 @@ function send(payload){
 }
 var P=DATA.predict||{}, R=DATA.ratings||{};
 var score={beitar:2,opp:1};
+if(P.mine){score.beitar=P.mine.beitar;score.opp=P.mine.opp;}
 function scoreBox(side,label){
   return '<div><div class="box" onclick="cycle(\''+side+'\')" id="box-'+side+'">'+score[side]+'</div><div class="lbl">'+esc(label)+'</div></div>';
 }
 function cycle(side){score[side]=(score[side]+1)%7;document.getElementById('box-'+side).textContent=score[side];}
 var selScorers={};
+if(P.mine){(P.mine.scorers||[]).forEach(function(id){selScorers[id]=1;});}
 function renderPredict(){
   var el=document.getElementById('s-predict');
   if(!P.open){el.innerHTML='<div class="card"><h2>ניחושים</h2><div class="note" style="text-align:right;margin:0">הניחושים סגורים כרגע. הם נפתחים 24 שעות לפני המשחק ונסגרים בשריקת הפתיחה.</div></div>';return;}
@@ -131,9 +102,9 @@ function renderPredict(){
   var homeTeam=P.home?{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'}:{n:P.opp,img:oppLogo};
   var awayTeam=P.home?{n:P.opp,img:oppLogo}:{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'};
   var scorers=(P.scorers||[]).map(function(p){
-    return '<div class="p" data-id="'+p.id+'" onclick="toggleScorer(this)"><img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(p.n)+'</div><div class="num">'+p.num+'</div>'+(p.tag?'<div class="tag">'+esc(p.tag)+'</div>':'')+'</div>';
+    return '<div class="p'+(selScorers[p.id]?' sel':'')+'" data-id="'+p.id+'" onclick="toggleScorer(this)"><img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(p.n)+'</div><div class="num">'+p.num+'</div>'+(p.tag?'<div class="tag">'+esc(p.tag)+'</div>':'')+'</div>';
   }).join('');
-  el.innerHTML=
+  el.innerHTML=(P.mine?'<div class="banner">כבר שלחת ניחוש למשחק הזה. זה הניחוש שלך, אפשר לשנות ולשלוח שוב עד שריקת הפתיחה.</div>':'')+
   '<div class="card"><div class="match">'+
   '<div class="team"><img src="'+homeTeam.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(homeTeam.n)+'</div></div>'+
   '<div class="vs">נגד</div>'+
@@ -144,7 +115,7 @@ function renderPredict(){
   '</div></div>'+
   '<div class="card"><h2>מי יבקיע לבית״ר? אפשר לבחור כמה</h2><div class="players">'+scorers+'</div>'+
   '<div class="note">פצועים ומורחקים לא מופיעים באפשרויות</div></div>'+
-  '<button class="btn" onclick="submitPredict()">שליחת ניחוש</button>'+
+  '<button class="btn" onclick="submitPredict()">'+(P.mine?'עדכון הניחוש':'שליחת ניחוש')+'</button>'+
   '<div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>';
 }
 function toggleScorer(el){
@@ -157,21 +128,22 @@ function submitPredict(){
         scorers:Object.keys(selScorers).map(Number)});
 }
 var votes={};
+if(R.mine){Object.keys(R.mine).forEach(function(id){votes[id]=R.mine[id];});}
 function renderRate(){
   var el=document.getElementById('s-rate');
   if(!R.open||!(R.players||[]).length){
-    el.innerHTML='<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">ההצבעה סגורה כרגע. היא נפתחת במחצית ונסגרת 5 דקות אחרי סיום המשחק.<br>1 = הכי גרוע, 10 = הכי טוב.</div></div>';return;}
+    el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">ההצבעה סגורה כרגע. היא נפתחת במחצית ונסגרת 5 דקות אחרי סיום המשחק.<br>1 = הכי גרוע, 10 = הכי טוב.</div></div>';return;}
   var rows=R.players.map(function(p){
-    var btns='';for(var i=1;i<=10;i++)btns+='<button onclick="pick(this,'+p.id+','+i+')">'+i+'</button>';
+    var btns='';for(var i=1;i<=10;i++)btns+='<button class="'+(votes[p.id]==i?'sel':'')+'" onclick="pick(this,'+p.id+','+i+')">'+i+'</button>';
     return '<div class="row" style="display:block"><div style="display:flex;align-items:center;gap:12px">'+
     '<img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'">'+
     '<div class="info"><div class="n">'+esc(p.n)+'</div><div class="d">מספר '+p.num+'</div></div>'+
     '<button class="skip" onclick="skipPlayer(this,'+p.id+')">דלג</button></div>'+
     '<div class="rate">'+btns+'</div></div>';
   }).join('');
-  el.innerHTML='<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div></div>'+
+  el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div></div>'+
   '<div class="card">'+rows+'</div>'+
-  '<button class="btn" onclick="submitRate()">שליחת דירוג</button>';
+  '<button class="btn" onclick="submitRate()">'+(R.mine?'עדכון הדירוג':'שליחת דירוג')+'</button>';
 }
 function pick(b,id,val){
   votes[id]=val;
@@ -202,9 +174,9 @@ function renderLeaders(){
 function show(t){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
   document.getElementById('s-'+t).classList.add('on');
-  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  document.querySelectorAll('.tabs button,.top button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
 }
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelectorAll('.tabs button,.top button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 renderPredict();renderRate();renderLeaders();
 show(DATA.mode||'predict');
 </script>
