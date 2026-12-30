@@ -167,7 +167,8 @@ function renderPredict(){
   '<div class="perr" id="predict-error"></div><div class="players">'+scorers+'</div>'+
   '<div class="note">כל מבקיע נספר פעם אחת. 3 נקודות אם הבקיע לפחות שער אחד. מספר שערים גדול מאחד של אותו שחקן לא נותן יותר ניקוד למשתמש שניחש</div><div class="note">פצועים ומורחקים לא מופיעים באפשרויות</div></div>'+
   '<button class="btn" onclick="submitPredict()">'+(P.mine?'עדכון הניחוש':'שליחת ניחוש')+'</button>'+
-  '<div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>';
+  '<div class="note">תוצאה מדויקת 5 נקודות · כיוון נכון 2 · כל מבקיע נכון 3</div>'+
+  (P.cup?'<div class="note">בגביע התוצאה לפי 90 דקות, בלי הארכה ופנדלים</div>':'');
 }
 function toggleScorer(el){
   var id=el.dataset.id;
