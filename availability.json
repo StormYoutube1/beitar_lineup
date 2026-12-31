@@ -4,7 +4,7 @@
   "opponentId": 564,
   "home": false,
   "date": "2027-01-02",
-  "updated": "2026-12-30T23:59:11+02:00",
+  "updated": "2026-12-31T14:09:56+02:00",
   "players": {
     "41869": {
       "status": "out",
@@ -29,6 +29,12 @@
       "reason": "injury",
       "note": "שבר באצבע",
       "since": "2026-12-30"
+    },
+    "1322": {
+      "status": "out",
+      "reason": "injury",
+      "note": "הוראת מנוחה עד יום ראשון",
+      "since": "2026-12-31"
     }
   }
 }
