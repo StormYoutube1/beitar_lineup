@@ -249,6 +249,13 @@ function show(t){
 }
 document.querySelectorAll('.tabs button,.top button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 renderPredict();renderRate();renderLeaders();
+fetch('https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/main/availability.json?t='+Date.now()).then(function(r){return r.json();}).then(function(av){
+  var players=(av&&av.players)||{};
+  P.scorers=(P.scorers||[]).filter(function(p){var a=players[p.id];return !a||a.status==='doubtful';});
+  (P.scorers||[]).forEach(function(p){var a=players[p.id];p.tag=(a&&a.status==='doubtful')?'בספק למשחק':'';});
+  Object.keys(selScorers).forEach(function(id){var a=players[id];if(a&&a.status!=='doubtful')delete selScorers[id];});
+  renderPredict();
+}).catch(function(){});
 show(DATA.mode||'predict');
 </script>
 </body>
