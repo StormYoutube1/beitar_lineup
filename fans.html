@@ -133,6 +133,18 @@ function kickoffLabel(k){
   if(days>2&&days<=7)return ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][game.getDay()]+' '+m[4];
   return m[3]+'/'+m[2]+' '+m[4];
 }
+function closeLabel(k){
+  var m=String(k||'').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if(!m)return '';
+  var d=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);
+  d=new Date(d.getTime()-2*3600000);
+  function pad(n){return (n<10?'0':'')+n;}
+  var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-today)/86400000);
+  var time=pad(d.getHours())+':'+pad(d.getMinutes());
+  if(days>=0&&days<=7)return ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][d.getDay()]+' '+time;
+  return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+time;
+}
 function predictError(msg){
   var el=document.getElementById('predict-error');
   if(!el)return;
@@ -146,19 +158,19 @@ function updateScorerHint(){
 }
 function renderPredict(){
   var el=document.getElementById('s-predict');
-  if(!P.open){el.innerHTML='<div class="card"><h2>ניחושים</h2><div class="note" style="text-align:right;margin:0">הניחושים סגורים כרגע. הם נפתחים 24 שעות לפני המשחק ונסגרים בשריקת הפתיחה.</div></div>';return;}
+  if(!P.open){el.innerHTML='<div class="card"><h2>ניחושים</h2><div class="note" style="text-align:right;margin:0">הניחושים סגורים כרגע. הם נפתחים כשמזוהה המשחק הבא ונסגרים שעתיים לפני שריקת הפתיחה.</div></div>';return;}
   var oppLogo=P.opp_id?('logos/opp-'+P.opp_id+'.png'):'';
   var homeTeam=P.home?{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'}:{n:P.opp,img:oppLogo};
   var awayTeam=P.home?{n:P.opp,img:oppLogo}:{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'};
   var scorers=(P.scorers||[]).map(function(p){
     return '<div class="p'+(selScorers[p.id]?' sel':'')+'" data-id="'+p.id+'" onclick="toggleScorer(this)"><img src="photos/'+p.id+'.png" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(p.n)+'</div><div class="num">'+p.num+'</div>'+(p.tag?'<div class="tag">'+esc(p.tag)+'</div>':'')+'</div>';
   }).join('');
-  el.innerHTML=(P.mine?'<div class="banner">כבר שלחת ניחוש למשחק הזה. זה הניחוש שלך, אפשר לשנות ולשלוח שוב עד שריקת הפתיחה.</div>':'')+
+  el.innerHTML=(P.mine?'<div class="banner">כבר שלחת ניחוש למשחק הזה. זה הניחוש שלך, אפשר לשנות ולשלוח שוב עד שעתיים לפני שריקת הפתיחה, '+esc(closeLabel(P.kickoff))+'.</div>':'')+
   '<div class="card"><div class="match">'+
   '<div class="team"><img src="'+homeTeam.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(homeTeam.n)+'</div></div>'+
   '<div class="vs">נגד</div>'+
   '<div class="team"><img src="'+awayTeam.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(awayTeam.n)+'</div></div>'+
-  '</div><div class="when">'+esc(kickoffLabel(P.kickoff))+' · הניחוש נסגר בשריקת הפתיחה</div></div>'+
+  '</div><div class="when">'+esc(kickoffLabel(P.kickoff))+' · הניחוש נסגר שעתיים לפני שריקת הפתיחה, '+esc(closeLabel(P.kickoff))+'</div></div>'+
   '<div class="card score-card"><h2>מה תהיה התוצאה?</h2><div class="score">'+
   scoreBox('opp',P.opp)+'<div class="colon">:</div>'+scoreBox('beitar','בית״ר')+
   '</div></div>'+
