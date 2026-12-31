@@ -34,7 +34,8 @@
       "status": "out",
       "reason": "injury",
       "note": "חבלה בעין",
-      "since": "2026-12-31"
+      "since": "2026-12-31",
+      "manual": true
     }
   }
 }
