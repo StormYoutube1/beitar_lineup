@@ -556,6 +556,11 @@ var squad = [{"athleteId": 152468, "name": "נאנא אנטווי", "shortName":
 fetch(AVAIL_URL + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.players) {
     availability = d.players;
+    Object.keys(assignments).forEach(function (k) {
+      var pl = assignments[k];
+      var av2 = pl && availability[pl.athleteId];
+      if (av2 && av2.status !== "doubtful") { delete assignments[k]; }
+    });
     if (d.opponent && d.date) {
       var matchLine = document.getElementById("matchLine");
       if (matchLine) {
