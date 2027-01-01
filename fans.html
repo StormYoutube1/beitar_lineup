@@ -203,7 +203,7 @@ if(R.mine){Object.keys(R.mine).forEach(function(id){votes[id]=R.mine[id];});}
 function renderRate(){
   var el=document.getElementById('s-rate');
   if(!R.open||!(R.players||[]).length){
-    el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">ההצבעה סגורה כרגע. היא נפתחת במחצית ונסגרת 5 דקות אחרי סיום המשחק.<br>1 = הכי גרוע, 10 = הכי טוב.</div></div>';return;}
+    el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">ההצבעה סגורה כרגע. היא נפתחת בערך בדקה 85 עד 90, עם כל השחקנים ששיחקו כולל המחליפים, ונסגרת 5 דקות אחרי סיום המשחק.<br>1 = הכי גרוע, 10 = הכי טוב.</div></div>';return;}
   var rows=R.players.map(function(p){
     var btns='';for(var i=1;i<=10;i++)btns+='<button class="'+(votes[p.id]==i?'sel':'')+'" onclick="pick(this,'+p.id+','+i+')">'+i+'</button>';
     return '<div class="row" style="display:block"><div style="display:flex;align-items:center;gap:12px">'+
@@ -212,7 +212,7 @@ function renderRate(){
     '<button class="skip" onclick="skipPlayer(this,'+p.id+')">דלג</button></div>'+
     '<div class="rate">'+btns+'</div></div>';
   }).join('');
-  el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">נפתח במחצית, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div></div>'+
+  el.innerHTML=(R.mine?'<div class="banner">כבר דירגת במשחק הזה. אלה הציונים שלך, אפשר לשנות ולשלוח שוב עד סגירת ההצבעה.</div>':'')+'<div class="card"><h2>דירוג שחקנים</h2><div class="note" style="text-align:right;margin:0">נפתח בערך בדקה 85 עד 90, נסגר 5 דקות אחרי הסיום.<br>1 = הכי גרוע, 10 = הכי טוב. אפשר לדלג ולשנות.</div></div>'+
   '<div class="card">'+rows+'</div>'+
   '<button class="btn" onclick="submitRate()">'+(R.mine?'עדכון הדירוג':'שליחת דירוג')+'</button>';
 }
