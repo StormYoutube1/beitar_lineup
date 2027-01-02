@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T21:59:09.594450+00:00",
+ "generatedAt": "2027-01-02T15:39:13.355627+00:00",
  "team": "Beitar Jerusalem",
  "games": [
   {
@@ -23,7 +23,8 @@
    "isKnockout": true,
    "qualifiedId": 567,
    "stadiumHe": "אצטדיון מרים",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4738792,
@@ -46,7 +47,8 @@
    "isKnockout": true,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון AEK ארנה",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4738793,
@@ -69,7 +71,8 @@
    "isKnockout": true,
    "qualifiedId": 559,
    "stadiumHe": "אצטדיון איליה אואנה",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4800230,
@@ -92,7 +95,8 @@
    "isKnockout": true,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון איליה אואנה",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4800231,
@@ -115,7 +119,8 @@
    "isKnockout": true,
    "qualifiedId": 1740,
    "stadiumHe": "אצטדיון גנרלי ארנה",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4807672,
@@ -138,7 +143,8 @@
    "isKnockout": true,
    "qualifiedId": 559,
    "stadiumHe": "אצטדיון רחובות",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739349,
@@ -161,7 +167,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון בלומפילד",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4738772,
@@ -184,7 +191,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון בלומפילד",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739337,
@@ -207,7 +215,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון דוחא",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739336,
@@ -230,7 +239,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון בלומפילד",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739323,
@@ -253,7 +263,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון בלומפילד",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739321,
@@ -276,7 +287,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון רחובות",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739311,
@@ -299,7 +311,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739306,
@@ -322,7 +335,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון המושבה",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739297,
@@ -345,7 +359,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739291,
@@ -368,7 +383,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון ברל",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739284,
@@ -391,7 +407,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739276,
@@ -414,7 +431,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון סמי עופר",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739271,
@@ -437,7 +455,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739260,
@@ -460,7 +479,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739258,
@@ -483,7 +503,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון מרים",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4886921,
@@ -506,7 +527,8 @@
    "isKnockout": true,
    "qualifiedId": 559,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739246,
@@ -529,7 +551,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739245,
@@ -552,7 +575,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון המושבה",
-   "isHome": false
+   "isHome": false,
+   "postponed": true
   },
   {
    "id": 4739232,
@@ -575,7 +599,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון סמי עופר",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4932751,
@@ -598,7 +623,8 @@
    "isKnockout": true,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון הברפלד",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739230,
@@ -621,7 +647,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739219,
@@ -644,7 +671,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון בלומפילד",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739215,
@@ -667,7 +695,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739206,
@@ -690,7 +719,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון מרים",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739200,
@@ -713,7 +743,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739193,
@@ -736,7 +767,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   },
   {
    "id": 4739185,
@@ -759,7 +791,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טדי",
-   "isHome": true
+   "isHome": true,
+   "postponed": false
   },
   {
    "id": 4739180,
@@ -782,7 +815,8 @@
    "isKnockout": false,
    "qualifiedId": null,
    "stadiumHe": "אצטדיון טרנר",
-   "isHome": false
+   "isHome": false,
+   "postponed": false
   }
  ]
 }
