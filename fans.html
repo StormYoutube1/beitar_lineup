@@ -158,6 +158,24 @@ function updateScorerHint(){
 }
 function renderPredict(){
   var el=document.getElementById('s-predict');
+  if(P.postponed){
+    var oppLogo2=P.opp_id?('logos/opp-'+P.opp_id+'.png'):'';
+    var homeTeam2=P.home?{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'}:{n:P.opp,img:oppLogo2};
+    var awayTeam2=P.home?{n:P.opp,img:oppLogo2}:{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'};
+    var mineHtml='';
+    if(P.mine){
+      var names={};(P.scorers||[]).forEach(function(p){names[p.id]=p.n;});
+      var myScorers=(P.mine.scorers||[]).map(function(id){return names[id];}).filter(Boolean).join(', ');
+      mineHtml='<div class="card"><h2>הניחוש שלך נשמר</h2><div class="note" style="text-align:right;margin:0;font-size:14px;color:#fff">'+esc(P.opp)+' '+P.mine.opp+' : '+P.mine.beitar+' בית״ר'+(myScorers?'<br>מבקיעים: '+esc(myScorers):'')+'</div></div>';
+    }
+    el.innerHTML='<div class="banner">המשחק נדחה. טרם נקבע מועד חדש.<br>הניחושים נשמרים, ואפשר יהיה לשנות אותם כשייקבע מועד חדש, עד שעתיים לפני שריקת הפתיחה.</div>'+
+    '<div class="card"><div class="match">'+
+    '<div class="team"><img src="'+homeTeam2.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(homeTeam2.n)+'</div></div>'+
+    '<div class="vs">נגד</div>'+
+    '<div class="team"><img src="'+awayTeam2.img+'" onerror="this.style.visibility=\'hidden\'"><div class="n">'+esc(awayTeam2.n)+'</div></div>'+
+    '</div><div class="when">המשחק נדחה, מועד חדש טרם נקבע</div></div>'+mineHtml;
+    return;
+  }
   if(!P.open){el.innerHTML='<div class="card"><h2>ניחושים</h2><div class="note" style="text-align:right;margin:0">הניחושים סגורים כרגע. הם נפתחים כשמזוהה המשחק הבא ונסגרים שעתיים לפני שריקת הפתיחה.</div></div>';return;}
   var oppLogo=P.opp_id?('logos/opp-'+P.opp_id+'.png'):'';
   var homeTeam=P.home?{n:'בית״ר ירושלים',img:'logos/beitar-jerusalem.png'}:{n:P.opp,img:oppLogo};
@@ -249,7 +267,7 @@ function show(t){
 }
 document.querySelectorAll('.tabs button,.top button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 renderPredict();renderRate();renderLeaders();
-fetch('https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/main/availability.json?t='+Date.now()).then(function(r){return r.json();}).then(function(av){
+if(!P.postponed)fetch('https://raw.githubusercontent.com/StormYoutube1/beitar_lineup/main/availability.json?t='+Date.now()).then(function(r){return r.json();}).then(function(av){
   var players=(av&&av.players)||{};
   P.scorers=(P.scorers||[]).filter(function(p){var a=players[p.id];return !a||a.status==='doubtful';});
   (P.scorers||[]).forEach(function(p){var a=players[p.id];p.tag=(a&&a.status==='doubtful')?'בספק למשחק':'';});
