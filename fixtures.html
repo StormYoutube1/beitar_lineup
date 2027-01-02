@@ -149,7 +149,8 @@ function gameHTML(g, isNext) {
   var compLabel = esc(g.compHe) + (g.roundLabel ? ' · ' + esc(g.roundLabel) : '');
   var homeAdv = g.finished && g.isKnockout && g.qualifiedId === g.homeId;
   var awayAdv = g.finished && g.isKnockout && g.qualifiedId === g.awayId;
-  return '<div class="game' + (isNext ? ' next' : '') + '"><div class="top"><span>' + fmtDate(g.start, g.finished, g.timeTbd) + '</span><span class="comp">' + compLabel + '</span></div>'
+  var whenLabel = g.postponed ? 'נדחה · טרם נקבע מועד חדש' : fmtDate(g.start, g.finished, g.timeTbd);
+  return '<div class="game' + (isNext ? ' next' : '') + '"><div class="top"><span>' + whenLabel + '</span><span class="comp">' + compLabel + '</span></div>'
     + '<div class="mid"><div class="team home"><span>' + esc(g.homeHe) + '</span>' + logoHTML(g.homeId, homeAdv) + '</div>' + mid + '<div class="team away">' + logoHTML(g.awayId, awayAdv) + '<span>' + esc(g.awayHe) + '</span></div></div>'
     + '<div class="bot">' + bot + '</div></div>';
 }
@@ -160,13 +161,13 @@ function groupedHTML(list, highlightFirst) {
   list.forEach(function(g){
     var k = monthKey(g.start);
     if (k !== cur) { cur = k; html += '<div class="month">' + monthLabel(g.start) + '</div>'; }
-    html += gameHTML(g, highlightFirst && first);
-    first = false;
+    html += gameHTML(g, highlightFirst && first && !g.postponed);
+    if (!g.postponed) first = false;
   });
   return html;
 }
 function nextGame() {
-  var list = DATA.games.filter(function(g){ return !g.finished && (FILTER==='all' || g.compHe===FILTER); });
+  var list = DATA.games.filter(function(g){ return !g.finished && !g.postponed && (FILTER==='all' || g.compHe===FILTER); });
   return list.length ? list[0] : null;
 }
 var COMP_ORDER = ['ליגת העל', 'גביע המדינה', 'גביע הטוטו', 'הקונפרנס ליג'];
